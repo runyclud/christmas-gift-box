@@ -8,28 +8,37 @@
 
 \<style>
 \:root {
-&#x20;   \--red: #8f1737;
-&#x20;   \--pink: #ffb6ca;
-&#x20;   \--gold: #f7d98a;
-&#x20;   \--cream: #fff5eb;
+&#x20;   \--pink: #ff91b5;
+&#x20;   \--gold: #ffdf91;
+&#x20;   \--red: #a30e43;
+&#x20;   \--cream: #fff4ed;
 }
 
-\* { box-sizing: border-box; }
+\* {
+&#x20;   box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+&#x20;   scroll-behavior: smooth;
+}
 
 body {
 &#x20;   margin: 0;
 &#x20;   color: var(--cream);
 &#x20;   font-family: Georgia, 'Times New Roman', serif;
-&#x20;   background: radial-gradient(circle at top, #5b1733 0, #200b20 45%, #100813 100%);
+&#x20;   background:
+&#x20;       radial-gradient(ellipse at top, #70213e 0%, #310e29 45%, #100713 100%);
 &#x20;   min-height: 100vh;
 &#x20;   overflow-x: hidden;
 }
 
+/\* FALLING SNOW \*/
+
 .snow {
 &#x20;   position: fixed;
 &#x20;   inset: 0;
+&#x20;   width: 100%;
+&#x20;   height: 100%;
 &#x20;   pointer-events: none;
 &#x20;   z-index: 20;
 &#x20;   overflow: hidden;
@@ -37,15 +46,50 @@ body {
 
 .flake {
 &#x20;   position: absolute;
-&#x20;   top: -15px;
+&#x20;   display: block;
+&#x20;   top: -30px;
 &#x20;   color: white;
-&#x20;   opacity: .75;
-&#x20;   animation: fall linear infinite;
+&#x20;   opacity: 0.9;
+&#x20;   text-shadow: 0 0 8px white;
+&#x20;   animation: snowfall linear infinite;
 }
 
-@keyframes fall {
-&#x20;   to { transform: translateY(110vh) rotate(360deg); }
+@keyframes snowfall {
+&#x20;   0% {
+&#x20;       transform: translate3d(0, -30px, 0) rotate(0deg);
+&#x20;   }
+&#x20;   50% {
+&#x20;       transform: translate3d(35px, 50vh, 0) rotate(180deg);
+&#x20;   }
+&#x20;   100% {
+&#x20;       transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+&#x20;   }
 }
+
+/\* BACKGROUND DECORATIONS \*/
+
+.glow {
+&#x20;   position: fixed;
+&#x20;   width: 300px;
+&#x20;   height: 300px;
+&#x20;   border-radius: 50%;
+&#x20;   background: #ff4d8d;
+&#x20;   filter: blur(140px);
+&#x20;   opacity: 0.17;
+&#x20;   pointer-events: none;
+}
+
+.glow\.one {
+&#x20;   top: 10%;
+&#x20;   left: -150px;
+}
+
+.glow\.two {
+&#x20;   bottom: 5%;
+&#x20;   right: -150px;
+}
+
+/\* INTRO SCREEN \*/
 
 .screen {
 &#x20;   min-height: 100vh;
@@ -54,23 +98,26 @@ body {
 &#x20;   justify-content: center;
 &#x20;   padding: 25px;
 &#x20;   text-align: center;
+&#x20;   position: relative;
 }
 
 .gift-wrap {
 &#x20;   max-width: 650px;
 &#x20;   width: 100%;
+&#x20;   position: relative;
+&#x20;   z-index: 2;
 }
 
 .kicker {
 &#x20;   letter-spacing: 4px;
 &#x20;   text-transform: uppercase;
 &#x20;   color: var(--gold);
-&#x20;   font-size: .8rem;
+&#x20;   font-size: 0.8rem;
 }
 
 h1 {
-&#x20;   font-size: clamp(2.2rem, 7vw, 4.5rem);
-&#x20;   margin: 15px 0;
+&#x20;   font-size: clamp(2.5rem, 7vw, 4.7rem);
+&#x20;   margin: 18px 0;
 &#x20;   color: #fff0f5;
 &#x20;   text-shadow: 0 0 25px #ff7ba5;
 }
@@ -78,190 +125,281 @@ h1 {
 .subtitle {
 &#x20;   color: #f4c9d6;
 &#x20;   font-size: 1.1rem;
+&#x20;   line-height: 1.7;
 }
+
+/\* BEAUTIFUL CHRISTMAS GIFT \*/
 
 .gift {
 &#x20;   position: relative;
-&#x20;   width: 190px;
-&#x20;   height: 160px;
+&#x20;   width: 230px;
+&#x20;   height: 210px;
 &#x20;   margin: 45px auto 25px;
 &#x20;   cursor: pointer;
-&#x20;   filter: drop-shadow(0 15px 25px #0008);
-&#x20;   transition: transform .3s;
+&#x20;   filter: drop-shadow(0 18px 25px #0009);
+&#x20;   transition: transform .4s;
 }
 
-.gift\:hover { transform: translateY(-8px) scale(1.04); }
+.gift\:hover {
+&#x20;   transform: translateY(-12px) scale(1.06);
+}
 
 .box {
 &#x20;   position: absolute;
 &#x20;   bottom: 0;
-&#x20;   left: 10px;
-&#x20;   width: 170px;
-&#x20;   height: 115px;
-&#x20;   background: linear-gradient(135deg, #e84b78, #941b48);
-&#x20;   border: 2px solid #ffb5c9;
+&#x20;   left: 15px;
+&#x20;   width: 200px;
+&#x20;   height: 135px;
+&#x20;   background: linear-gradient(135deg, #ff477e, #a50942);
+&#x20;   border: 3px solid #ffd5df;
 &#x20;   border-radius: 8px;
+&#x20;   box-shadow: inset 0 0 20px #65002066;
+&#x20;   overflow: hidden;
 }
 
 .box\:before {
 &#x20;   content: "";
 &#x20;   position: absolute;
-&#x20;   left: 65px;
+&#x20;   left: 78px;
 &#x20;   top: 0;
-&#x20;   width: 35px;
+&#x20;   width: 40px;
 &#x20;   height: 100%;
-&#x20;   background: linear-gradient(90deg, #f8d780, #fff0b8, #d8a84d);
+&#x20;   background: linear-gradient(90deg, #c28b35, #fff1ad, #e0b34f);
+}
+
+.box\:after {
+&#x20;   content: "✦  ♡  ✦";
+&#x20;   position: absolute;
+&#x20;   width: 100%;
+&#x20;   top: 48px;
+&#x20;   text-align: center;
+&#x20;   color: #ffe9a8;
+&#x20;   font-size: 18px;
+&#x20;   letter-spacing: 10px;
 }
 
 .lid {
 &#x20;   position: absolute;
-&#x20;   top: 25px;
+&#x20;   top: 35px;
 &#x20;   left: 0;
-&#x20;   width: 190px;
-&#x20;   height: 42px;
-&#x20;   background: linear-gradient(135deg, #ff7199, #b52b59);
-&#x20;   border: 2px solid #ffcfda;
-&#x20;   border-radius: 8px;
-&#x20;   z-index: 2;
+&#x20;   width: 230px;
+&#x20;   height: 48px;
+&#x20;   background: linear-gradient(135deg, #ff8eae, #c21e58);
+&#x20;   border: 3px solid #ffe1e9;
+&#x20;   border-radius: 9px;
+&#x20;   z-index: 3;
 &#x20;   transform-origin: left bottom;
-&#x20;   transition: transform .9s;
+&#x20;   transition: transform .9s ease;
+&#x20;   box-shadow: 0 5px 12px #0005;
 }
 
 .lid\:before {
 &#x20;   content: "";
 &#x20;   position: absolute;
-&#x20;   left: 77px;
+&#x20;   left: 92px;
 &#x20;   top: 0;
-&#x20;   width: 35px;
+&#x20;   width: 40px;
 &#x20;   height: 100%;
-&#x20;   background: linear-gradient(90deg, #f8d780, #fff0b8, #d8a84d);
+&#x20;   background: linear-gradient(90deg, #c28b35, #fff1ad, #e0b34f);
 }
 
 .bow {
 &#x20;   position: absolute;
 &#x20;   top: 0;
-&#x20;   left: 72px;
-&#x20;   width: 48px;
-&#x20;   height: 35px;
-&#x20;   z-index: 3;
+&#x20;   left: 87px;
+&#x20;   width: 55px;
+&#x20;   height: 42px;
+&#x20;   z-index: 4;
 }
 
-.bow\:before, .bow\:after {
+.bow\:before,
+.bow\:after {
 &#x20;   content: "";
 &#x20;   position: absolute;
-&#x20;   width: 28px;
-&#x20;   height: 24px;
-&#x20;   border: 8px solid #f7d98a;
+&#x20;   width: 35px;
+&#x20;   height: 30px;
+&#x20;   border: 9px solid #ffe39a;
 &#x20;   border-radius: 50% 50% 5px 50%;
+&#x20;   filter: drop-shadow(0 2px 3px #0005);
+}
+
+.bow\:before {
 &#x20;   transform: rotate(25deg);
 }
 
 .bow\:after {
-&#x20;   left: 20px;
+&#x20;   left: 25px;
 &#x20;   transform: rotate(65deg);
 &#x20;   border-radius: 50% 50% 50% 5px;
 }
 
 .gift.open .lid {
-&#x20;   transform: translate(-25px, -75px) rotate(-28deg);
+&#x20;   transform: translate(-30px, -90px) rotate(-30deg);
 }
+
+.gift-label {
+&#x20;   color: var(--gold);
+&#x20;   font-size: 0.9rem;
+&#x20;   letter-spacing: 2px;
+&#x20;   margin-top: 12px;
+}
+
+/\* BUTTON \*/
 
 button {
 &#x20;   border: 0;
-&#x20;   border-radius: 30px;
-&#x20;   padding: 14px 25px;
-&#x20;   background: linear-gradient(135deg, #f7d98a, #ffb6ca);
+&#x20;   border-radius: 35px;
+&#x20;   padding: 16px 30px;
+&#x20;   background: linear-gradient(135deg, #ffe39a, #ff91b5);
 &#x20;   color: #4a1026;
 &#x20;   font-weight: bold;
 &#x20;   font-size: 1rem;
 &#x20;   cursor: pointer;
-&#x20;   box-shadow: 0 5px 22px #ffb6ca44;
+&#x20;   box-shadow: 0 5px 25px #ffb6ca55;
 &#x20;   transition: .3s;
 }
 
 button\:hover {
-&#x20;   filter: brightness(1.08);
-&#x20;   transform: translateY(-2px);
+&#x20;   transform: translateY(-4px) scale(1.04);
+&#x20;   box-shadow: 0 8px 30px #ffb6ca88;
 }
+
+/\* MAIN SURPRISE \*/
 
 \#surprise {
 &#x20;   display: none;
-&#x20;   padding: 35px 18px 70px;
+&#x20;   padding: 45px 18px 70px;
 &#x20;   max-width: 1100px;
 &#x20;   margin: auto;
 &#x20;   text-align: center;
 &#x20;   animation: fade .9s ease;
+&#x20;   position: relative;
+&#x20;   z-index: 2;
 }
 
 @keyframes fade {
-&#x20;   from { opacity: 0; transform: translateY(20px); }
-&#x20;   to { opacity: 1; transform: translateY(0); }
+&#x20;   from {
+&#x20;       opacity: 0;
+&#x20;       transform: translateY(25px);
+&#x20;   }
+&#x20;   to {
+&#x20;       opacity: 1;
+&#x20;       transform: translateY(0);
+&#x20;   }
 }
 
 \#surprise h2 {
-&#x20;   font-size: clamp(2rem, 5vw, 3.3rem);
+&#x20;   font-size: clamp(2.2rem, 5vw, 3.6rem);
 &#x20;   color: var(--pink);
+&#x20;   text-shadow: 0 0 20px #ff6e9e66;
 }
 
 .note {
-&#x20;   max-width: 700px;
-&#x20;   margin: 20px auto 40px;
-&#x20;   line-height: 1.8;
+&#x20;   max-width: 750px;
+&#x20;   margin: 25px auto 45px;
+&#x20;   line-height: 1.9;
 &#x20;   color: #f9dce5;
 &#x20;   font-size: 1.12rem;
 }
 
+/\* SECTIONS \*/
+
 .section {
-&#x20;   margin: 65px auto;
-&#x20;   max-width: 950px;
+&#x20;   margin: 70px auto;
+&#x20;   max-width: 1000px;
 }
 
 .section h3 {
 &#x20;   color: var(--gold);
-&#x20;   font-size: 1.8rem;
+&#x20;   font-size: 1.9rem;
+&#x20;   text-shadow: 0 0 15px #f7d98a44;
 }
 
-.grid {
+.section-description {
+&#x20;   color: #f4c9d6;
+&#x20;   line-height: 1.7;
+&#x20;   margin-bottom: 25px;
+}
+
+/\* PHOTO GALLERY \*/
+
+.photo-grid {
 &#x20;   display: grid;
-&#x20;   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-&#x20;   gap: 18px;
-&#x20;   margin-top: 25px;
+&#x20;   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+&#x20;   gap: 20px;
 }
 
-.photo {
+.photo-card {
+&#x20;   overflow: hidden;
+&#x20;   border: 2px solid #f7d98a66;
+&#x20;   border-radius: 18px;
+&#x20;   background: #ffffff0b;
+&#x20;   padding: 8px;
+&#x20;   box-shadow: 0 8px 25px #0005;
+&#x20;   transition: transform .3s, box-shadow .3s;
+}
+
+.photo-card\:hover {
+&#x20;   transform: translateY(-8px) scale(1.02);
+&#x20;   box-shadow: 0 10px 30px #ff91b555;
+}
+
+.photo-card img {
 &#x20;   width: 100%;
-&#x20;   height: 300px;
+&#x20;   height: 260px;
 &#x20;   object-fit: cover;
-&#x20;   border-radius: 17px;
-&#x20;   border: 1px solid #ffb6ca66;
-&#x20;   box-shadow: 0 8px 25px #0006;
+&#x20;   border-radius: 12px;
 &#x20;   cursor: pointer;
-&#x20;   transition: transform .4s, box-shadow .4s;
+&#x20;   display: block;
 }
 
-.photo\:hover {
-&#x20;   transform: scale(1.035);
-&#x20;   box-shadow: 0 10px 35px #ffb6ca55;
+.photo-caption {
+&#x20;   padding: 12px 5px 8px;
+&#x20;   color: #ffe4ed;
+&#x20;   font-size: 0.95rem;
+}
+
+/\* REASONS \*/
+
+.reason-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+&#x20;   gap: 18px;
 }
 
 .memory {
-&#x20;   background: #ffffff0b;
-&#x20;   border: 1px solid #ffffff18;
-&#x20;   border-radius: 15px;
-&#x20;   padding: 25px;
-&#x20;   line-height: 1.7;
+&#x20;   background: linear-gradient(145deg, #ffffff12, #ff91b50b);
+&#x20;   border: 1px solid #ffb6ca55;
+&#x20;   border-radius: 18px;
+&#x20;   padding: 28px 20px;
+&#x20;   line-height: 1.8;
 &#x20;   transition: .3s;
 }
 
 .memory\:hover {
-&#x20;   transform: translateY(-5px);
-&#x20;   border-color: var(--pink);
+&#x20;   transform: translateY(-6px);
+&#x20;   border-color: var(--gold);
+&#x20;   box-shadow: 0 5px 25px #ff91b522;
+}
+
+.memory span {
+&#x20;   display: block;
+&#x20;   font-size: 2rem;
+&#x20;   margin-bottom: 12px;
+}
+
+/\* VIDEOS \*/
+
+.video-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+&#x20;   gap: 20px;
 }
 
 .video-card {
 &#x20;   background: #ffffff0b;
-&#x20;   padding: 12px;
-&#x20;   border: 1px solid #ffffff18;
+&#x20;   padding: 10px;
+&#x20;   border: 1px solid #ffb6ca55;
 &#x20;   border-radius: 18px;
 }
 
@@ -269,84 +407,106 @@ button\:hover {
 &#x20;   width: 100%;
 &#x20;   border-radius: 12px;
 &#x20;   display: block;
-&#x20;   background: #000;
 }
 
-.video-card p { color: var(--pink); }
+.video-card p {
+&#x20;   color: #ffe4ed;
+}
 
-.music-card {
+/\* MUSIC PLAYER \*/
+
+.music-box {
 &#x20;   max-width: 550px;
-&#x20;   margin: 30px auto;
-&#x20;   padding: 30px 22px;
-&#x20;   border-radius: 25px;
-&#x20;   background: linear-gradient(145deg, #5b1733, #250d25);
-&#x20;   border: 1px solid #f7d98a66;
-&#x20;   box-shadow: 0 10px 40px #0006;
+&#x20;   margin: auto;
+&#x20;   padding: 30px;
+&#x20;   border: 1px solid #ffdf91;
+&#x20;   border-radius: 22px;
+&#x20;   background: linear-gradient(145deg, #ffffff15, #ff91b511);
+&#x20;   box-shadow: 0 8px 30px #0004;
 }
 
 .music-icon {
-&#x20;   font-size: 65px;
-&#x20;   margin-bottom: 15px;
-&#x20;   animation: pulse 2s infinite;
+&#x20;   font-size: 3rem;
+&#x20;   margin-bottom: 10px;
 }
 
-@keyframes pulse {
-&#x20;   50% { transform: scale(1.1); }
+.music-box p {
+&#x20;   color: #f4c9d6;
 }
 
-.music-card h4 {
-&#x20;   color: var(--pink);
-&#x20;   font-size: 1.3rem;
-&#x20;   margin: 10px;
-}
-
-.music-card audio {
+audio {
 &#x20;   width: 100%;
 &#x20;   margin-top: 15px;
 }
 
-footer {
-&#x20;   color: #d8aab9;
-&#x20;   margin: 60px 0 20px;
+/\* FINAL MESSAGE \*/
+
+.final-message {
+&#x20;   border: 1px solid #ffdf91aa;
+&#x20;   border-radius: 25px;
+&#x20;   padding: 35px 25px;
+&#x20;   background: linear-gradient(145deg, #ff91b515, #ffffff08);
+&#x20;   box-shadow: 0 10px 35px #0004;
 }
 
-.lightbox {
+.final-message p {
+&#x20;   line-height: 1.9;
+&#x20;   color: #ffe4ed;
+&#x20;   font-size: 1.1rem;
+}
+
+/\* PHOTO LIGHTBOX \*/
+
+\#lightbox {
 &#x20;   display: none;
 &#x20;   position: fixed;
 &#x20;   inset: 0;
-&#x20;   background: #08040df2;
-&#x20;   z-index: 50;
+&#x20;   background: #08030beF;
+&#x20;   z-index: 100;
 &#x20;   align-items: center;
 &#x20;   justify-content: center;
 &#x20;   padding: 20px;
 }
 
-.lightbox img {
+\#lightbox img {
 &#x20;   max-width: 95%;
 &#x20;   max-height: 85vh;
-&#x20;   object-fit: contain;
-&#x20;   border-radius: 12px;
+&#x20;   border-radius: 15px;
+&#x20;   border: 2px solid var(--gold);
+&#x20;   box-shadow: 0 0 30px #ff91b555;
 }
 
-.close {
+\#lightbox .close {
 &#x20;   position: absolute;
 &#x20;   top: 20px;
 &#x20;   right: 25px;
-&#x20;   font-size: 35px;
+&#x20;   font-size: 2.5rem;
 &#x20;   color: white;
 &#x20;   cursor: pointer;
 }
 
-@media(max-width:600px) {
-&#x20;   .photo { height: 260px; }
-&#x20;   .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-&#x20;   .video-card { padding: 7px; }
-&#x20;   .section h3 { font-size: 1.5rem; }
-&#x20;   .note { font-size: 1rem; }
+/\* FOOTER \*/
+
+footer {
+&#x20;   color: #d8aab9;
+&#x20;   margin: 65px 0 20px;
+&#x20;   line-height: 1.8;
 }
 
-@media(max-width:380px) {
-&#x20;   .grid { grid-template-columns: 1fr; }
+/\* MOBILE \*/
+
+@media(max-width:600px) {
+&#x20;   .photo-card img {
+&#x20;       height: 230px;
+&#x20;   }
+
+&#x20;   .section {
+&#x20;       margin: 55px auto;
+&#x20;   }
+
+&#x20;   .music-box {
+&#x20;       padding: 20px;
+&#x20;   }
 }
 \</style>
 
@@ -356,206 +516,281 @@ footer {
 
 \<div class="snow" id="snow">\</div>
 
+\<div class="glow one">\</div>
+\<div class="glow two">\</div>
+
+\<!-- INTRODUCTION -->
+
 \<section class="screen" id="intro">
-&#x20;   \<div class="gift-wrap">
-&#x20;       \<div class="kicker">A little Christmas surprise made with love\</div>
 
-```
-    <h1>Merry Christmas,<br>My Love ❤️</h1>
+\<div class="gift-wrap">
 
-    <p class="subtitle">
-        There's something special waiting inside this gift...
-    </p>
+\<div class="kicker">
+A little Christmas surprise made with love
+\</div>
 
-    <div class="gift" id="gift" role="button" tabindex="0"
-         aria-label="Open your Christmas gift">
-        <div class="bow"></div>
-        <div class="lid"></div>
-        <div class="box"></div>
-    </div>
+\<h1>
+Merry Christmas,\<br>
+My Love ❤️
+\</h1>
 
-    <p>Tap the gift box to open your surprise 🎁</p>
+\<p class="subtitle">
+There's something special waiting inside this gift...
+\</p>
 
-    <button id="openBtn">Open My Gift ❤️</button>
-</div>
-```
+\<div class="gift" id="gift" role="button" tabindex="0">
+
+\<div class="bow">\</div>
+\<div class="lid">\</div>
+\<div class="box">\</div>
+
+\</div>
+
+\<p class="gift-label">
+✦ A PRESENT MADE JUST FOR YOU ✦
+\</p>
+
+\<p class="subtitle">
+Tap the gift box to open your surprise 🎁
+\</p>
+
+\<button id="openBtn">
+Open My Gift ❤️
+\</button>
+
+\</div>
 
 \</section>
 
+\<!-- MAIN SURPRISE -->
+
 \<main id="surprise">
 
-```
-<div class="kicker">Made especially for you</div>
+\<div class="kicker">
+Made especially for you
+\</div>
 
-<h2>Merry Christmas, Beautiful ❤️</h2>
+\<h2>
+Merry Christmas, Beautiful ❤️
+\</h2>
 
-<p class="note">
-    This little website is a gift from my heart to yours.
-    Every picture, every memory, every little moment we share
-    means more to me than words can say.
-    I can't wait to fill this page with our story.
-    I love you. ❤️
-</p>
+\<p class="note">
+This little website is a gift from my heart to yours.
+Every picture, every memory, every little moment we share
+means more to me than words can say.
+I can't wait to fill this page with our story.
+You are special to me, and I hope this little surprise
+makes you smile as much as you make me smile.
+I love you. ❤️
+\</p>
 
-<!-- PHOTO GALLERY -->
+\<!-- PHOTO GALLERY -->
 
-<div class="section">
-    <h3>Our Beautiful Memories 📸</h3>
+\<div class="section">
 
-    <p class="subtitle">
-        Our favorite moments, kept close forever.
-    </p>
+\<h3>Our Beautiful Memories 📸\</h3>
 
-    <div class="grid">
+\<p class="section-description">
+Every picture tells a story, and every story reminds me
+how lucky I am to have you. ❤️
+\</p>
 
-        <img class="photo" src="DecoPic_20260816_123329.jpg"
-             alt="Our memory 1" loading="lazy">
+\<div class="photo-grid">
 
-        <img class="photo" src="Locket_1744718635335_38.jpg"
-             alt="Our memory 2" loading="lazy">
+\<div class="photo-card">
+\<img src="DecoPic_20260816_123329.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+\<div class="photo-caption">A beautiful memory ❤️\</div>
+\</div>
 
-        <img class="photo" src="Screenshot_20250505-173036_WhatsApp.jpg"
-             alt="Our memory 3" loading="lazy">
+\<div class="photo-card">
+\<img src="Locket_1744718635335_38.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+\<div class="photo-caption">One of my favourites 💕\</div>
+\</div>
 
-        <img class="photo" src="Screenshot_20250701-193317_WhatsApp.jpg"
-             alt="Our memory 4" loading="lazy">
+\<div class="photo-card">
+\<img src="Screenshot_20250505-173036_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+\<div class="photo-caption">A moment to remember ✨\</div>
+\</div>
 
-        <img class="photo" src="Screenshot_20260131_174936_WhatsApp.jpg"
-             alt="Our memory 5" loading="lazy">
+\<div class="photo-card">
+\<img src="Screenshot_20250701-193317_Whats.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+\<div class="photo-caption">Little pieces of happiness ❤️\</div>
+\</div>
 
-        <img class="photo" src="Snapchat-136448146.jpg"
-             alt="Our memory 6" loading="lazy">
+\<div class="photo-card">
+\<img src="Screenshot_20260131_174936_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+\<div class="photo-caption">My favourite person 🥰\</div>
+\</div>
 
-    </div>
-</div>
+\<div class="photo-card">
+\<img src="Snapchat-136448146.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+\<div class="photo-caption">Forever a special memory 💗\</div>
+\</div>
 
-<!-- LOVE MESSAGES -->
+\</div>
+\</div>
 
-<div class="section">
-    <h3>Reasons I Love You 💌</h3>
+\<!-- REASONS I LOVE YOU -->
 
-    <div class="grid">
+\<div class="section">
 
-        <div class="memory">
-            Your beautiful smile and the way you brighten my day. ❤️
-        </div>
+\<h3>Reasons I Love You 💌\</h3>
 
-        <div class="memory">
-            The way you make ordinary moments feel special. ✨
-        </div>
+\<p class="section-description">
+There are so many reasons, but here are just a few.
+\</p>
 
-        <div class="memory">
-            Your heart, your kindness, and simply being you. 💕
-        </div>
+\<div class="reason-grid">
 
-    </div>
-</div>
+\<div class="memory">
+\<span>❤️\</span>
+Your beautiful smile and the way you brighten my day.
+\</div>
 
-<!-- VIDEO GALLERY -->
+\<div class="memory">
+\<span>🌹\</span>
+The way you make ordinary moments feel special.
+\</div>
 
-<div class="section">
-    <h3>Our Videos 🎬</h3>
+\<div class="memory">
+\<span>✨\</span>
+Your heart, your kindness, and simply being you.
+\</div>
 
-    <p class="subtitle">
-        Little moments of us that I never want to forget.
-    </p>
+\<div class="memory">
+\<span>🥰\</span>
+The happiness I feel whenever I get to talk to you.
+\</div>
 
-    <div class="grid">
+\<div class="memory">
+\<span>💗\</span>
+The little things you do that make me fall for you again.
+\</div>
 
-        <div class="video-card">
-            <video controls playsinline preload="metadata">
-                <source src="20250506_172013.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-            <p>A special moment ❤️</p>
-        </div>
+\<div class="memory">
+\<span>🫶\</span>
+Simply because you are you, and that's more than enough.
+\</div>
 
-        <div class="video-card">
-            <video controls playsinline preload="metadata">
-                <source src="Snapchat-1668853914.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-            <p>A memory to keep 💕</p>
-        </div>
+\</div>
+\</div>
 
-        <div class="video-card">
-            <video controls playsinline preload="metadata">
-                <source src="Snapchat-1920587865.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-            <p>One for the memories ✨</p>
-        </div>
+\<!-- VIDEO GALLERY -->
 
-        <div class="video-card">
-            <video controls playsinline preload="metadata">
-                <source src="Snapchat-929166309.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-            <p>Forever special ❤️</p>
-        </div>
+\<div class="section">
 
-    </div>
-</div>
+\<h3>Our Little Moments 🎬\</h3>
 
-<!-- MUSIC PLAYER -->
+\<p class="section-description">
+Some memories deserve to be watched over and over again.
+\</p>
 
-<div class="section">
-    <h3>A Song From My Heart 🎵</h3>
+\<div class="video-grid">
 
-    <p class="subtitle">
-        Press play and let this song remind you of me. ❤️
-    </p>
+\<div class="video-card">
+\<video controls playsinline preload="metadata">
+\<source src="20250506_172013.mp4" type="video/mp4">
+Your browser does not support video.
+\</video>
+\<p>A little moment to remember ❤️\</p>
+\</div>
 
-    <div class="music-card">
+\<div class="video-card">
+\<video controls playsinline preload="metadata">
+\<source src="Snapchat-1668853914.mp4" type="video/mp4">
+Your browser does not support video.
+\</video>
+\<p>Another beautiful memory 💕\</p>
+\</div>
 
-        <div class="music-icon">🎵</div>
+\<div class="video-card">
+\<video controls playsinline preload="metadata">
+\<source src="Snapchat-1920587865.mp4" type="video/mp4">
+Your browser does not support video.
+\</video>
+\<p>Moments that make me smile ✨\</p>
+\</div>
 
-        <h4>Stormy Sweater v2</h4>
+\<div class="video-card">
+\<video controls playsinline preload="metadata">
+\<source src="Snapchat-929166309.mp4" type="video/mp4">
+Your browser does not support video.
+\</video>
+\<p>More memories with you 🥰\</p>
+\</div>
 
-        <p class="subtitle">
-            A little melody, a lot of love.
-        </p>
+\</div>
+\</div>
 
-        <audio id="loveSong" controls preload="auto">
-            <source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg">
-            Your browser does not support audio.
-        </audio>
+\<!-- MUSIC -->
 
-        <p class="subtitle">
-            Made with love, just for you. ❤️
-        </p>
+\<div class="section">
 
-    </div>
-</div>
+\<h3>A Song From My Heart 🎵\</h3>
 
-<!-- FINAL MESSAGE -->
+\<p class="section-description">
+A little music to make this moment even more special.
+\</p>
 
-<div class="section">
-    <h3>One More Thing… ❤️</h3>
+\<div class="music-box">
 
-    <p class="note">
-        Thank you for being part of my life.
-        May this Christmas bring you all the joy, peace,
-        and love you deserve.
+\<div class="music-icon">🎶\</div>
 
-        Here's to more memories, more laughter,
-        and more beautiful moments together.
+\<h3>Stormy Sweater\</h3>
 
-        I love you, beautiful. ❤️
-    </p>
-</div>
+\<p>
+A song playing just for you. ❤️
+\</p>
 
-<footer>
-    Made with love, just for you • Christmas 2026 🎄
-</footer>
-```
+\<audio id="loveSong" controls loop>
+\<source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg">
+Your browser does not support audio.
+\</audio>
+
+\</div>
+\</div>
+
+\<!-- FINAL MESSAGE -->
+
+\<div class="section">
+
+\<div class="final-message">
+
+\<h3>One More Thing… ❤️\</h3>
+
+\<p>
+Thank you for being part of my life.
+Thank you for the smiles, the memories,
+the laughter, and all the little things
+that make you special.
+
+I hope this Christmas brings you happiness,
+peace, beautiful surprises, and everything
+your heart wishes for.
+
+No matter how many pictures we take
+or how many memories we create,
+I hope we keep making beautiful moments together.
+
+Merry Christmas, my love. ❤️
+
+\</p>
+
+\<h2>Forever With Love 💗\</h2>
+
+\</div> \</div>
+
+\<footer> Made with love, just for you ❤️\<br> Christmas 2026 🎄 \</footer>
 
 \</main>
 
-\<!-- FULL SCREEN PHOTO VIEWER -->
+\<!-- PHOTO VIEWER -->
 
-\<div class="lightbox" id="lightbox">     \<span class="close" id="closeLightbox">\&times;\</span>     \<img id="lightboxImage" src="" alt="Full size memory"> \</div>
+\<div id="lightbox" onclick="closePhoto()"> \<span class="close">\&times;\</span> \<img id="lightboxImage" src="" alt="Expanded memory"> \</div>
 
-\<script>  // CHRISTMAS SNOW  const snow = document.getElementById('snow');  for(let i = 0; i < 45; i++) {     let f = document.createElement('span');     f.className = 'flake';     f.textContent = '❄';      f.style.left = Math.random() \* 100 + '%';     f.style.fontSize = (8 + Math.random() \* 14) + 'px';     f.style.animationDuration = (7 + Math.random() \* 12) + 's';     f.style.animationDelay = (-Math.random() \* 15) + 's';      snow\.appendChild(f); }  // OPEN CHRISTMAS GIFT AND PLAY MUSIC  let giftOpened = false; const song = document.getElementById('loveSong');  function openGift() {      if(giftOpened) return;      giftOpened = true;      document.getElementById('gift').classList.add('open');      // Start the song from the user's gift-opening click.     const playPromise = song.play();      if(playPromise !== undefined) {         playPromise.catch(() => {             song.setAttribute('controls', '');         });     }      setTimeout(() => {          document.getElementById('intro').style.display = 'none';         document.getElementById('surprise').style.display = 'block';          window\.scrollTo({             top: 0,             behavior: 'smooth'         });      }, 850); }  document.getElementById('openBtn')     .addEventListener('click', openGift);  document.getElementById('gift')     .addEventListener('click', openGift);  document.getElementById('gift')     .addEventListener('keydown', e => {          if(e.key === 'Enter' || e.key === ' ') {             e.preventDefault();             openGift();         }      });  // PHOTO LIGHTBOX  const lightbox = document.getElementById('lightbox'); const lightboxImage = document.getElementById('lightboxImage');  document.querySelectorAll('.photo').forEach(photo => {      photo.addEventListener('click', () => {         lightboxImage.src = photo.src;         lightbox.style.display = 'flex';     });  });  document.getElementById('closeLightbox')     .addEventListener('click', () => {         lightbox.style.display = 'none';         lightboxImage.src = '';     });  lightbox.addEventListener('click', e => {      if(e.target === lightbox) {         lightbox.style.display = 'none';         lightboxImage.src = '';     }  });  // CLOSE PHOTO VIEWER WITH ESCAPE KEY  document.addEventListener('keydown', e => {      if(e.key === 'Escape') {         lightbox.style.display = 'none';         lightboxImage.src = '';     }  });  // PAUSE OTHER VIDEOS WHEN ONE STARTS  document.querySelectorAll('video').forEach(video => {      video.addEventListener('play', () => {          document.querySelectorAll('video').forEach(otherVideo => {              if(otherVideo !== video) {                 otherVideo.pause();             }          });      });  });  \</script>
+\<script>  /\* CREATE FALLING SNOW \*/  const snow = document.getElementById('snow');  for (let i = 0; i < 120; i++) {      const flake = document.createElement('span');      flake.className = 'flake';      flake.textContent = Math.random() > 0.5 ? '❄' : '❅';      flake.style.left = Math.random() \* 100 + '%';      flake.style.fontSize = (8 + Math.random() \* 19) + 'px';      flake.style.animationDuration = (6 + Math.random() \* 12) + 's';      flake.style.animationDelay = (-Math.random() \* 18) + 's';      snow\.appendChild(flake); }  /\* OPEN THE CHRISTMAS GIFT \*/  let giftOpened = false;  function openGift() {      if (giftOpened) return;      giftOpened = true;      const gift = document.getElementById('gift');      const intro = document.getElementById('intro');      const surprise = document.getElementById('surprise');      const song = document.getElementById('loveSong');      gift.classList.add('open');      /\* Start music when she clicks \*/      song.play().catch(() => {         console.log("Use the music player to start the song.");     });      /\* Reveal the surprise \*/      setTimeout(() => {          intro.style.display = 'none';          surprise.style.display = 'block';          window\.scrollTo({             top: 0,             behavior: 'smooth'         });      }, 1000); }  document.getElementById('openBtn').addEventListener('click', openGift);  document.getElementById('gift').addEventListener('click', openGift);  document.getElementById('gift').addEventListener('keydown', function(e) {      if (e.key === 'Enter' || e.key === ' ') {          e.preventDefault();          openGift();     } });  /\* PHOTO VIEWER \*/  function showPhoto(src) {      document.getElementById('lightboxImage').src = src;      document.getElementById('lightbox').style.display = 'flex'; }  function closePhoto() {      document.getElementById('lightbox').style.display = 'none'; }  /\* STOP OTHER VIDEOS WHEN ONE STARTS \*/  const videos = document.querySelectorAll('video');  videos.forEach(video => {      video.addEventListener('play', () => {          videos.forEach(otherVideo => {              if (otherVideo !== video) {                 otherVideo.pause();             }          });      });  });  \</script>
 
 \</body> \</html>
+
+
+
