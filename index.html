@@ -1,105 +1,561 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas, My Love ❤️</title>
-<style>
-:root{--red:#8f1737;--pink:#ffb6ca;--gold:#f7d98a;--cream:#fff5eb}
-*{box-sizing:border-box}
-body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at top,#5b1733 0,#200b20 45%,#100813 100%);min-height:100vh;overflow-x:hidden}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.flake{position:absolute;top:-15px;color:#fff;opacity:.75;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center}
-.gift-wrap{max-width:650px;width:100%}
-.kicker{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:.8rem}
-h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:15px 0;color:#fff0f5;text-shadow:0 0 25px #ff7ba5}
-.subtitle{color:#f4c9d6;font-size:1.1rem}
-.gift{position:relative;width:190px;height:160px;margin:45px auto 25px;cursor:pointer;filter:drop-shadow(0 15px 25px #0008);transition:transform .3s}
-.gift:hover{transform:translateY(-8px) scale(1.04)}
-.box{position:absolute;bottom:0;left:10px;width:170px;height:115px;background:linear-gradient(135deg,#e84b78,#941b48);border:2px solid #ffb5c9;border-radius:8px}
-.box:before{content:"";position:absolute;left:65px;top:0;width:35px;height:100%;background:linear-gradient(90deg,#f8d780,#fff0b8,#d8a84d)}
-.lid{position:absolute;top:25px;left:0;width:190px;height:42px;background:linear-gradient(135deg,#ff7199,#b52b59);border:2px solid #ffcfda;border-radius:8px;z-index:2;transform-origin:left bottom;transition:transform .9s}
-.lid:before{content:"";position:absolute;left:77px;top:0;width:35px;height:100%;background:linear-gradient(90deg,#f8d780,#fff0b8,#d8a84d)}
-.bow{position:absolute;top:0;left:72px;width:48px;height:35px;z-index:3}
-.bow:before,.bow:after{content:"";position:absolute;width:28px;height:24px;border:8px solid #f7d98a;border-radius:50% 50% 5px 50%;transform:rotate(25deg)}
-.bow:after{left:20px;transform:rotate(65deg);border-radius:50% 50% 50% 5px}
-.gift.open .lid{transform:translate(-25px,-75px) rotate(-28deg)}
-button{border:0;border-radius:30px;padding:14px 25px;background:linear-gradient(135deg,#f7d98a,#ffb6ca);color:#4a1026;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 5px 22px #ffb6ca44}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-#surprise{display:none;padding:35px 18px 70px;max-width:1000px;margin:auto;text-align:center;animation:fade .9s ease}
-@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-#surprise h2{font-size:clamp(2rem,5vw,3.3rem);color:var(--pink)}
-.note{max-width:700px;margin:20px auto 40px;line-height:1.8;color:#f9dce5;font-size:1.12rem}
-.section{margin:55px auto;max-width:900px}
-.section h3{color:var(--gold);font-size:1.8rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.placeholder{border:1px dashed #eaa9bd;background:#ffffff0b;border-radius:16px;padding:25px;min-height:130px;display:flex;align-items:center;justify-content:center;color:#eecbd7}
-.memory{background:#ffffff0b;border:1px solid #ffffff18;border-radius:15px;padding:22px;line-height:1.6}
-audio,video{max-width:100%;border-radius:12px;margin-top:10px}
-footer{color:#d8aab9;margin:60px 0 20px}
-.hidden{display:none}
-</style>
-</head>
-<body>
-<div class="snow" id="snow"></div>
-<section class="screen" id="intro">
-<div class="gift-wrap">
-<div class="kicker">A little Christmas surprise made with love</div>
-<h1>Merry Christmas,<br>My Love ❤️</h1>
-<p class="subtitle">There's something special waiting inside this gift...</p>
-<div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your Christmas gift">
-<div class="bow"></div><div class="lid"></div><div class="box"></div>
-</div>
-<p>Tap the gift box to open your surprise 🎁</p>
-<button id="openBtn">Open My Gift ❤️</button>
-</div>
-</section>
-<main id="surprise">
-<div class="kicker">Made especially for you</div>
-<h2>Merry Christmas, Beautiful ❤️</h2>
-<p class="note">This little website is a gift from my heart to yours. Every picture, every memory, every little moment we share means more to me than words can say. I can't wait to fill this page with our story. I love you. ❤️</p>
-<div class="section">
-<h3>Our Beautiful Memories 📸</h3>
-<p class="subtitle">Our favorite moments, kept close forever.</p>
-<div class="grid">
-<div class="placeholder">Our first favorite photo goes here ❤️</div>
-<div class="placeholder">A moment I'll always remember ✨</div>
-<div class="placeholder">One of our happiest days 💕</div>
-</div>
-</div>
-<div class="section">
-<h3>Reasons I Love You 💌</h3>
-<div class="grid">
-<div class="memory">Your beautiful smile and the way you brighten my day.</div>
-<div class="memory">The way you make ordinary moments feel special.</div>
-<div class="memory">Your heart, your kindness, and simply being you.</div>
-</div>
-</div>
-<div class="section">
-<h3>Our Videos 🎬</h3>
-<div class="placeholder">Our special videos will live here — little pieces of our story.</div>
-</div>
-<div class="section">
-<h3>A Song From My Heart 🎵</h3>
-<p class="subtitle">A song I wrote just for you.</p>
-<div class="placeholder">We'll add your song here when you're ready ❤️</div>
-</div>
-<div class="section">
-<h3>One More Thing…</h3>
-<p class="note">Thank you for being part of my life. May this Christmas bring you all the joy, peace, and love you deserve. Here's to more memories, more laughter, and more beautiful moments together. ❤️</p>
-</div>
-<footer>Made with love, just for you • Christmas 2026 🎄</footer>
-</main>
-<script>
-const snow=document.getElementById('snow');
-for(let i=0;i<45;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';snow.appendChild(f)}
-function openGift(){document.getElementById('gift').classList.add('open');setTimeout(()=>{document.getElementById('intro').style.display='none';document.getElementById('surprise').style.display='block';window.scrollTo({top:0,behavior:'smooth'})},850)}
-document.getElementById('openBtn').addEventListener('click',openGift);
-document.getElementById('gift').addEventListener('click',openGift);
-document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
-</script>
-</body>
-</html>
+\<!DOCTYPE html>
 
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<title>Merry Christmas, My Love ❤️\</title>
+
+\<style>
+\:root {
+&#x20;   \--red: #8f1737;
+&#x20;   \--pink: #ffb6ca;
+&#x20;   \--gold: #f7d98a;
+&#x20;   \--cream: #fff5eb;
+}
+
+\* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+&#x20;   margin: 0;
+&#x20;   color: var(--cream);
+&#x20;   font-family: Georgia, 'Times New Roman', serif;
+&#x20;   background: radial-gradient(circle at top, #5b1733 0, #200b20 45%, #100813 100%);
+&#x20;   min-height: 100vh;
+&#x20;   overflow-x: hidden;
+}
+
+.snow {
+&#x20;   position: fixed;
+&#x20;   inset: 0;
+&#x20;   pointer-events: none;
+&#x20;   z-index: 20;
+&#x20;   overflow: hidden;
+}
+
+.flake {
+&#x20;   position: absolute;
+&#x20;   top: -15px;
+&#x20;   color: white;
+&#x20;   opacity: .75;
+&#x20;   animation: fall linear infinite;
+}
+
+@keyframes fall {
+&#x20;   to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.screen {
+&#x20;   min-height: 100vh;
+&#x20;   display: flex;
+&#x20;   align-items: center;
+&#x20;   justify-content: center;
+&#x20;   padding: 25px;
+&#x20;   text-align: center;
+}
+
+.gift-wrap {
+&#x20;   max-width: 650px;
+&#x20;   width: 100%;
+}
+
+.kicker {
+&#x20;   letter-spacing: 4px;
+&#x20;   text-transform: uppercase;
+&#x20;   color: var(--gold);
+&#x20;   font-size: .8rem;
+}
+
+h1 {
+&#x20;   font-size: clamp(2.2rem, 7vw, 4.5rem);
+&#x20;   margin: 15px 0;
+&#x20;   color: #fff0f5;
+&#x20;   text-shadow: 0 0 25px #ff7ba5;
+}
+
+.subtitle {
+&#x20;   color: #f4c9d6;
+&#x20;   font-size: 1.1rem;
+}
+
+.gift {
+&#x20;   position: relative;
+&#x20;   width: 190px;
+&#x20;   height: 160px;
+&#x20;   margin: 45px auto 25px;
+&#x20;   cursor: pointer;
+&#x20;   filter: drop-shadow(0 15px 25px #0008);
+&#x20;   transition: transform .3s;
+}
+
+.gift\:hover { transform: translateY(-8px) scale(1.04); }
+
+.box {
+&#x20;   position: absolute;
+&#x20;   bottom: 0;
+&#x20;   left: 10px;
+&#x20;   width: 170px;
+&#x20;   height: 115px;
+&#x20;   background: linear-gradient(135deg, #e84b78, #941b48);
+&#x20;   border: 2px solid #ffb5c9;
+&#x20;   border-radius: 8px;
+}
+
+.box\:before {
+&#x20;   content: "";
+&#x20;   position: absolute;
+&#x20;   left: 65px;
+&#x20;   top: 0;
+&#x20;   width: 35px;
+&#x20;   height: 100%;
+&#x20;   background: linear-gradient(90deg, #f8d780, #fff0b8, #d8a84d);
+}
+
+.lid {
+&#x20;   position: absolute;
+&#x20;   top: 25px;
+&#x20;   left: 0;
+&#x20;   width: 190px;
+&#x20;   height: 42px;
+&#x20;   background: linear-gradient(135deg, #ff7199, #b52b59);
+&#x20;   border: 2px solid #ffcfda;
+&#x20;   border-radius: 8px;
+&#x20;   z-index: 2;
+&#x20;   transform-origin: left bottom;
+&#x20;   transition: transform .9s;
+}
+
+.lid\:before {
+&#x20;   content: "";
+&#x20;   position: absolute;
+&#x20;   left: 77px;
+&#x20;   top: 0;
+&#x20;   width: 35px;
+&#x20;   height: 100%;
+&#x20;   background: linear-gradient(90deg, #f8d780, #fff0b8, #d8a84d);
+}
+
+.bow {
+&#x20;   position: absolute;
+&#x20;   top: 0;
+&#x20;   left: 72px;
+&#x20;   width: 48px;
+&#x20;   height: 35px;
+&#x20;   z-index: 3;
+}
+
+.bow\:before, .bow\:after {
+&#x20;   content: "";
+&#x20;   position: absolute;
+&#x20;   width: 28px;
+&#x20;   height: 24px;
+&#x20;   border: 8px solid #f7d98a;
+&#x20;   border-radius: 50% 50% 5px 50%;
+&#x20;   transform: rotate(25deg);
+}
+
+.bow\:after {
+&#x20;   left: 20px;
+&#x20;   transform: rotate(65deg);
+&#x20;   border-radius: 50% 50% 50% 5px;
+}
+
+.gift.open .lid {
+&#x20;   transform: translate(-25px, -75px) rotate(-28deg);
+}
+
+button {
+&#x20;   border: 0;
+&#x20;   border-radius: 30px;
+&#x20;   padding: 14px 25px;
+&#x20;   background: linear-gradient(135deg, #f7d98a, #ffb6ca);
+&#x20;   color: #4a1026;
+&#x20;   font-weight: bold;
+&#x20;   font-size: 1rem;
+&#x20;   cursor: pointer;
+&#x20;   box-shadow: 0 5px 22px #ffb6ca44;
+&#x20;   transition: .3s;
+}
+
+button\:hover {
+&#x20;   filter: brightness(1.08);
+&#x20;   transform: translateY(-2px);
+}
+
+\#surprise {
+&#x20;   display: none;
+&#x20;   padding: 35px 18px 70px;
+&#x20;   max-width: 1100px;
+&#x20;   margin: auto;
+&#x20;   text-align: center;
+&#x20;   animation: fade .9s ease;
+}
+
+@keyframes fade {
+&#x20;   from { opacity: 0; transform: translateY(20px); }
+&#x20;   to { opacity: 1; transform: translateY(0); }
+}
+
+\#surprise h2 {
+&#x20;   font-size: clamp(2rem, 5vw, 3.3rem);
+&#x20;   color: var(--pink);
+}
+
+.note {
+&#x20;   max-width: 700px;
+&#x20;   margin: 20px auto 40px;
+&#x20;   line-height: 1.8;
+&#x20;   color: #f9dce5;
+&#x20;   font-size: 1.12rem;
+}
+
+.section {
+&#x20;   margin: 65px auto;
+&#x20;   max-width: 950px;
+}
+
+.section h3 {
+&#x20;   color: var(--gold);
+&#x20;   font-size: 1.8rem;
+}
+
+.grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+&#x20;   gap: 18px;
+&#x20;   margin-top: 25px;
+}
+
+.photo {
+&#x20;   width: 100%;
+&#x20;   height: 300px;
+&#x20;   object-fit: cover;
+&#x20;   border-radius: 17px;
+&#x20;   border: 1px solid #ffb6ca66;
+&#x20;   box-shadow: 0 8px 25px #0006;
+&#x20;   cursor: pointer;
+&#x20;   transition: transform .4s, box-shadow .4s;
+}
+
+.photo\:hover {
+&#x20;   transform: scale(1.035);
+&#x20;   box-shadow: 0 10px 35px #ffb6ca55;
+}
+
+.memory {
+&#x20;   background: #ffffff0b;
+&#x20;   border: 1px solid #ffffff18;
+&#x20;   border-radius: 15px;
+&#x20;   padding: 25px;
+&#x20;   line-height: 1.7;
+&#x20;   transition: .3s;
+}
+
+.memory\:hover {
+&#x20;   transform: translateY(-5px);
+&#x20;   border-color: var(--pink);
+}
+
+.video-card {
+&#x20;   background: #ffffff0b;
+&#x20;   padding: 12px;
+&#x20;   border: 1px solid #ffffff18;
+&#x20;   border-radius: 18px;
+}
+
+.video-card video {
+&#x20;   width: 100%;
+&#x20;   border-radius: 12px;
+&#x20;   display: block;
+&#x20;   background: #000;
+}
+
+.video-card p { color: var(--pink); }
+
+.music-card {
+&#x20;   max-width: 550px;
+&#x20;   margin: 30px auto;
+&#x20;   padding: 30px 22px;
+&#x20;   border-radius: 25px;
+&#x20;   background: linear-gradient(145deg, #5b1733, #250d25);
+&#x20;   border: 1px solid #f7d98a66;
+&#x20;   box-shadow: 0 10px 40px #0006;
+}
+
+.music-icon {
+&#x20;   font-size: 65px;
+&#x20;   margin-bottom: 15px;
+&#x20;   animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+&#x20;   50% { transform: scale(1.1); }
+}
+
+.music-card h4 {
+&#x20;   color: var(--pink);
+&#x20;   font-size: 1.3rem;
+&#x20;   margin: 10px;
+}
+
+.music-card audio {
+&#x20;   width: 100%;
+&#x20;   margin-top: 15px;
+}
+
+footer {
+&#x20;   color: #d8aab9;
+&#x20;   margin: 60px 0 20px;
+}
+
+.lightbox {
+&#x20;   display: none;
+&#x20;   position: fixed;
+&#x20;   inset: 0;
+&#x20;   background: #08040df2;
+&#x20;   z-index: 50;
+&#x20;   align-items: center;
+&#x20;   justify-content: center;
+&#x20;   padding: 20px;
+}
+
+.lightbox img {
+&#x20;   max-width: 95%;
+&#x20;   max-height: 85vh;
+&#x20;   object-fit: contain;
+&#x20;   border-radius: 12px;
+}
+
+.close {
+&#x20;   position: absolute;
+&#x20;   top: 20px;
+&#x20;   right: 25px;
+&#x20;   font-size: 35px;
+&#x20;   color: white;
+&#x20;   cursor: pointer;
+}
+
+@media(max-width:600px) {
+&#x20;   .photo { height: 260px; }
+&#x20;   .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+&#x20;   .video-card { padding: 7px; }
+&#x20;   .section h3 { font-size: 1.5rem; }
+&#x20;   .note { font-size: 1rem; }
+}
+
+@media(max-width:380px) {
+&#x20;   .grid { grid-template-columns: 1fr; }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<div class="snow" id="snow">\</div>
+
+\<section class="screen" id="intro">
+&#x20;   \<div class="gift-wrap">
+&#x20;       \<div class="kicker">A little Christmas surprise made with love\</div>
+
+```
+    <h1>Merry Christmas,<br>My Love ❤️</h1>
+
+    <p class="subtitle">
+        There's something special waiting inside this gift...
+    </p>
+
+    <div class="gift" id="gift" role="button" tabindex="0"
+         aria-label="Open your Christmas gift">
+        <div class="bow"></div>
+        <div class="lid"></div>
+        <div class="box"></div>
+    </div>
+
+    <p>Tap the gift box to open your surprise 🎁</p>
+
+    <button id="openBtn">Open My Gift ❤️</button>
+</div>
+```
+
+\</section>
+
+\<main id="surprise">
+
+```
+<div class="kicker">Made especially for you</div>
+
+<h2>Merry Christmas, Beautiful ❤️</h2>
+
+<p class="note">
+    This little website is a gift from my heart to yours.
+    Every picture, every memory, every little moment we share
+    means more to me than words can say.
+    I can't wait to fill this page with our story.
+    I love you. ❤️
+</p>
+
+<!-- PHOTO GALLERY -->
+
+<div class="section">
+    <h3>Our Beautiful Memories 📸</h3>
+
+    <p class="subtitle">
+        Our favorite moments, kept close forever.
+    </p>
+
+    <div class="grid">
+
+        <img class="photo" src="DecoPic_20260816_123329.jpg"
+             alt="Our memory 1" loading="lazy">
+
+        <img class="photo" src="Locket_1744718635335_38.jpg"
+             alt="Our memory 2" loading="lazy">
+
+        <img class="photo" src="Screenshot_20250505-173036_WhatsApp.jpg"
+             alt="Our memory 3" loading="lazy">
+
+        <img class="photo" src="Screenshot_20250701-193317_WhatsApp.jpg"
+             alt="Our memory 4" loading="lazy">
+
+        <img class="photo" src="Screenshot_20260131_174936_WhatsApp.jpg"
+             alt="Our memory 5" loading="lazy">
+
+        <img class="photo" src="Snapchat-136448146.jpg"
+             alt="Our memory 6" loading="lazy">
+
+    </div>
+</div>
+
+<!-- LOVE MESSAGES -->
+
+<div class="section">
+    <h3>Reasons I Love You 💌</h3>
+
+    <div class="grid">
+
+        <div class="memory">
+            Your beautiful smile and the way you brighten my day. ❤️
+        </div>
+
+        <div class="memory">
+            The way you make ordinary moments feel special. ✨
+        </div>
+
+        <div class="memory">
+            Your heart, your kindness, and simply being you. 💕
+        </div>
+
+    </div>
+</div>
+
+<!-- VIDEO GALLERY -->
+
+<div class="section">
+    <h3>Our Videos 🎬</h3>
+
+    <p class="subtitle">
+        Little moments of us that I never want to forget.
+    </p>
+
+    <div class="grid">
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="20250506_172013.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <p>A special moment ❤️</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="Snapchat-1668853914.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <p>A memory to keep 💕</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="Snapchat-1920587865.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <p>One for the memories ✨</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="Snapchat-929166309.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <p>Forever special ❤️</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- MUSIC PLAYER -->
+
+<div class="section">
+    <h3>A Song From My Heart 🎵</h3>
+
+    <p class="subtitle">
+        Press play and let this song remind you of me. ❤️
+    </p>
+
+    <div class="music-card">
+
+        <div class="music-icon">🎵</div>
+
+        <h4>Stormy Sweater v2</h4>
+
+        <p class="subtitle">
+            A little melody, a lot of love.
+        </p>
+
+        <audio id="loveSong" controls preload="auto">
+            <source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <p class="subtitle">
+            Made with love, just for you. ❤️
+        </p>
+
+    </div>
+</div>
+
+<!-- FINAL MESSAGE -->
+
+<div class="section">
+    <h3>One More Thing… ❤️</h3>
+
+    <p class="note">
+        Thank you for being part of my life.
+        May this Christmas bring you all the joy, peace,
+        and love you deserve.
+
+        Here's to more memories, more laughter,
+        and more beautiful moments together.
+
+        I love you, beautiful. ❤️
+    </p>
+</div>
+
+<footer>
+    Made with love, just for you • Christmas 2026 🎄
+</footer>
+```
+
+\</main>
+
+\<!-- FULL SCREEN PHOTO VIEWER -->
+
+\<div class="lightbox" id="lightbox">     \<span class="close" id="closeLightbox">\&times;\</span>     \<img id="lightboxImage" src="" alt="Full size memory"> \</div>
+
+\<script>  // CHRISTMAS SNOW  const snow = document.getElementById('snow');  for(let i = 0; i < 45; i++) {     let f = document.createElement('span');     f.className = 'flake';     f.textContent = '❄';      f.style.left = Math.random() \* 100 + '%';     f.style.fontSize = (8 + Math.random() \* 14) + 'px';     f.style.animationDuration = (7 + Math.random() \* 12) + 's';     f.style.animationDelay = (-Math.random() \* 15) + 's';      snow\.appendChild(f); }  // OPEN CHRISTMAS GIFT AND PLAY MUSIC  let giftOpened = false; const song = document.getElementById('loveSong');  function openGift() {      if(giftOpened) return;      giftOpened = true;      document.getElementById('gift').classList.add('open');      // Start the song from the user's gift-opening click.     const playPromise = song.play();      if(playPromise !== undefined) {         playPromise.catch(() => {             song.setAttribute('controls', '');         });     }      setTimeout(() => {          document.getElementById('intro').style.display = 'none';         document.getElementById('surprise').style.display = 'block';          window\.scrollTo({             top: 0,             behavior: 'smooth'         });      }, 850); }  document.getElementById('openBtn')     .addEventListener('click', openGift);  document.getElementById('gift')     .addEventListener('click', openGift);  document.getElementById('gift')     .addEventListener('keydown', e => {          if(e.key === 'Enter' || e.key === ' ') {             e.preventDefault();             openGift();         }      });  // PHOTO LIGHTBOX  const lightbox = document.getElementById('lightbox'); const lightboxImage = document.getElementById('lightboxImage');  document.querySelectorAll('.photo').forEach(photo => {      photo.addEventListener('click', () => {         lightboxImage.src = photo.src;         lightbox.style.display = 'flex';     });  });  document.getElementById('closeLightbox')     .addEventListener('click', () => {         lightbox.style.display = 'none';         lightboxImage.src = '';     });  lightbox.addEventListener('click', e => {      if(e.target === lightbox) {         lightbox.style.display = 'none';         lightboxImage.src = '';     }  });  // CLOSE PHOTO VIEWER WITH ESCAPE KEY  document.addEventListener('keydown', e => {      if(e.key === 'Escape') {         lightbox.style.display = 'none';         lightboxImage.src = '';     }  });  // PAUSE OTHER VIDEOS WHEN ONE STARTS  document.querySelectorAll('video').forEach(video => {      video.addEventListener('play', () => {          document.querySelectorAll('video').forEach(otherVideo => {              if(otherVideo !== video) {                 otherVideo.pause();             }          });      });  });  \</script>
+
+\</body> \</html>
