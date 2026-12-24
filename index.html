@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, My Love ❤️</title>
+<style>
+:root{--red:#8f1737;--pink:#ffb6ca;--gold:#f7d98a;--cream:#fff5eb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at top,#5b1733 0,#200b20 45%,#100813 100%);min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-15px;color:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center}
+.gift-wrap{max-width:650px;width:100%}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:.8rem}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:15px 0;color:#fff0f5;text-shadow:0 0 25px #ff7ba5}
+.subtitle{color:#f4c9d6;font-size:1.1rem}
+.gift{position:relative;width:190px;height:160px;margin:45px auto 25px;cursor:pointer;filter:drop-shadow(0 15px 25px #0008);transition:transform .3s}
+.gift:hover{transform:translateY(-8px) scale(1.04)}
+.box{position:absolute;bottom:0;left:10px;width:170px;height:115px;background:linear-gradient(135deg,#e84b78,#941b48);border:2px solid #ffb5c9;border-radius:8px}
+.box:before{content:"";position:absolute;left:65px;top:0;width:35px;height:100%;background:linear-gradient(90deg,#f8d780,#fff0b8,#d8a84d)}
+.lid{position:absolute;top:25px;left:0;width:190px;height:42px;background:linear-gradient(135deg,#ff7199,#b52b59);border:2px solid #ffcfda;border-radius:8px;z-index:2;transform-origin:left bottom;transition:transform .9s}
+.lid:before{content:"";position:absolute;left:77px;top:0;width:35px;height:100%;background:linear-gradient(90deg,#f8d780,#fff0b8,#d8a84d)}
+.bow{position:absolute;top:0;left:72px;width:48px;height:35px;z-index:3}
+.bow:before,.bow:after{content:"";position:absolute;width:28px;height:24px;border:8px solid #f7d98a;border-radius:50% 50% 5px 50%;transform:rotate(25deg)}
+.bow:after{left:20px;transform:rotate(65deg);border-radius:50% 50% 50% 5px}
+.gift.open .lid{transform:translate(-25px,-75px) rotate(-28deg)}
+button{border:0;border-radius:30px;padding:14px 25px;background:linear-gradient(135deg,#f7d98a,#ffb6ca);color:#4a1026;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 5px 22px #ffb6ca44}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#surprise{display:none;padding:35px 18px 70px;max-width:1000px;margin:auto;text-align:center;animation:fade .9s ease}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+#surprise h2{font-size:clamp(2rem,5vw,3.3rem);color:var(--pink)}
+.note{max-width:700px;margin:20px auto 40px;line-height:1.8;color:#f9dce5;font-size:1.12rem}
+.section{margin:55px auto;max-width:900px}
+.section h3{color:var(--gold);font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.placeholder{border:1px dashed #eaa9bd;background:#ffffff0b;border-radius:16px;padding:25px;min-height:130px;display:flex;align-items:center;justify-content:center;color:#eecbd7}
+.memory{background:#ffffff0b;border:1px solid #ffffff18;border-radius:15px;padding:22px;line-height:1.6}
+audio,video{max-width:100%;border-radius:12px;margin-top:10px}
+footer{color:#d8aab9;margin:60px 0 20px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<section class="screen" id="intro">
+<div class="gift-wrap">
+<div class="kicker">A little Christmas surprise made with love</div>
+<h1>Merry Christmas,<br>My Love ❤️</h1>
+<p class="subtitle">There's something special waiting inside this gift...</p>
+<div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your Christmas gift">
+<div class="bow"></div><div class="lid"></div><div class="box"></div>
+</div>
+<p>Tap the gift box to open your surprise 🎁</p>
+<button id="openBtn">Open My Gift ❤️</button>
+</div>
+</section>
+<main id="surprise">
+<div class="kicker">Made especially for you</div>
+<h2>Merry Christmas, Beautiful ❤️</h2>
+<p class="note">This little website is a gift from my heart to yours. Every picture, every memory, every little moment we share means more to me than words can say. I can't wait to fill this page with our story. I love you. ❤️</p>
+<div class="section">
+<h3>Our Beautiful Memories 📸</h3>
+<p class="subtitle">Our favorite moments, kept close forever.</p>
+<div class="grid">
+<div class="placeholder">Our first favorite photo goes here ❤️</div>
+<div class="placeholder">A moment I'll always remember ✨</div>
+<div class="placeholder">One of our happiest days 💕</div>
+</div>
+</div>
+<div class="section">
+<h3>Reasons I Love You 💌</h3>
+<div class="grid">
+<div class="memory">Your beautiful smile and the way you brighten my day.</div>
+<div class="memory">The way you make ordinary moments feel special.</div>
+<div class="memory">Your heart, your kindness, and simply being you.</div>
+</div>
+</div>
+<div class="section">
+<h3>Our Videos 🎬</h3>
+<div class="placeholder">Our special videos will live here — little pieces of our story.</div>
+</div>
+<div class="section">
+<h3>A Song From My Heart 🎵</h3>
+<p class="subtitle">A song I wrote just for you.</p>
+<div class="placeholder">We'll add your song here when you're ready ❤️</div>
+</div>
+<div class="section">
+<h3>One More Thing…</h3>
+<p class="note">Thank you for being part of my life. May this Christmas bring you all the joy, peace, and love you deserve. Here's to more memories, more laughter, and more beautiful moments together. ❤️</p>
+</div>
+<footer>Made with love, just for you • Christmas 2026 🎄</footer>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<45;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';snow.appendChild(f)}
+function openGift(){document.getElementById('gift').classList.add('open');setTimeout(()=>{document.getElementById('intro').style.display='none';document.getElementById('surprise').style.display='block';window.scrollTo({top:0,behavior:'smooth'})},850)}
+document.getElementById('openBtn').addEventListener('click',openGift);
+document.getElementById('gift').addEventListener('click',openGift);
+document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+</script>
+</body>
+</html>
 
