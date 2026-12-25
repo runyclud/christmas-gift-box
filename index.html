@@ -3,688 +3,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160817">
 <title>Merry Christmas, My Love ❤️</title>
-
 <style>
-:root {
-    --pink: #ff91b5;
-    --gold: #ffdf91;
-    --cream: #fff4ed;
+:root{
+  --wine:#8e1745;--deep:#160817;--pink:#ff9fca;--gold:#f8d98b;
+  --cream:#fff5ed;--muted:#e9c8d7;--glass:rgba(255,255,255,.075)
 }
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    font-family: Georgia, serif;
-    color: var(--cream);
-    background: linear-gradient(135deg, #310e29, #100713);
-    overflow-x: hidden;
-}
-
-/* SNOW */
-#snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    overflow: hidden;
-}
-
-.flake {
-    position: absolute;
-    top: -30px;
-    color: white;
-    text-shadow: 0 0 8px white;
-    animation: snowfall linear infinite;
-}
-
-@keyframes snowfall {
-    to {
-        transform: translate3d(40px, 110vh, 0) rotate(360deg);
-    }
-}
-
-/* INTRO SCREEN */
-#intro {
-    min-height: 100vh;
-    min-height: 100svh;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-    overflow: hidden;
-}
-
-.gift-wrap {
-    width: 100%;
-    max-width: 600px;
-}
-
-.kicker {
-    color: var(--gold);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-}
-
-h1 {
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    color: #fff0f5;
-    text-shadow: 0 0 25px #ff7ba5;
-    margin: 20px 0;
-}
-
-.subtitle {
-    color: #f4c9d6;
-    line-height: 1.7;
-}
-
-/* GIFT BOX */
-.gift {
-    position: relative;
-    width: 240px;
-    height: 230px;
-    margin: 35px auto;
-    filter: drop-shadow(0 20px 25px #0009);
-}
-
-.box {
-    position: absolute;
-    bottom: 0;
-    left: 15px;
-    width: 210px;
-    height: 145px;
-    border: 3px solid #ffe3ac;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ff477e, #a50942);
-    overflow: hidden;
-}
-
-.box::before {
-    content: "";
-    position: absolute;
-    left: 82px;
-    width: 40px;
-    height: 100%;
-    background: linear-gradient(90deg, #c28b35, #fff1ad, #e0b34f);
-}
-
-.box::after {
-    content: "✦  ♡  ✦";
-    position: absolute;
-    top: 55px;
-    width: 100%;
-    text-align: center;
-    color: #ffe9a8;
-    font-size: 22px;
-    letter-spacing: 8px;
-}
-
-.lid {
-    position: absolute;
-    top: 42px;
-    left: 0;
-    width: 240px;
-    height: 48px;
-    background: linear-gradient(135deg, #ff8eae, #c21e58);
-    border: 3px solid #ffe1e9;
-    border-radius: 9px;
-    z-index: 3;
-    transform-origin: left bottom;
-    transition: transform 1s ease;
-}
-
-.lid::before {
-    content: "";
-    position: absolute;
-    left: 98px;
-    width: 40px;
-    height: 100%;
-    background: linear-gradient(90deg, #c28b35, #fff1ad, #e0b34f);
-}
-
-.bow {
-    position: absolute;
-    top: 5px;
-    left: 92px;
-    width: 55px;
-    height: 42px;
-    z-index: 4;
-}
-
-.bow::before,
-.bow::after {
-    content: "";
-    position: absolute;
-    width: 35px;
-    height: 30px;
-    border: 9px solid #ffe39a;
-    border-radius: 50%;
-}
-
-.bow::before {
-    transform: rotate(25deg);
-}
-
-.bow::after {
-    left: 25px;
-    transform: rotate(65deg);
-}
-
-.gift.open .lid {
-    transform: translate(-35px, -100px) rotate(-35deg);
-}
-
-.gift-label {
-    color: var(--gold);
-    letter-spacing: 2px;
-    font-size: 0.85rem;
-}
-
-/* BUTTON */
-#openBtn {
-    margin-top: 15px;
-    padding: 17px 35px;
-    border: none;
-    border-radius: 40px;
-    background: linear-gradient(135deg, #ffe39a, #ff91b5);
-    color: #4a1026;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 25px #ffb6ca66;
-    transition: 0.3s;
-}
-
-#openBtn:hover {
-    transform: scale(1.07);
-}
-
-/* SURPRISE PAGE */
-#surprise {
-    display: none;
-    max-width: 1100px;
-    margin: auto;
-    padding: 45px 18px 70px;
-    text-align: center;
-    animation: fadeIn 1s ease;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-#surprise h2 {
-    color: var(--pink);
-    font-size: clamp(2rem, 6vw, 3.5rem);
-}
-
-.note {
-    max-width: 750px;
-    margin: 25px auto 45px;
-    line-height: 1.9;
-    color: #f9dce5;
-    font-size: 1.1rem;
-}
-
-.section {
-    margin: 70px auto;
-}
-
-.section h3 {
-    color: var(--gold);
-    font-size: 1.8rem;
-}
-
-.section-description {
-    color: #f4c9d6;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
-
-/* PHOTOS */
-.photo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.photo-card {
-    padding: 8px;
-    border: 2px solid #f7d98a66;
-    border-radius: 18px;
-    background: #ffffff0b;
-    box-shadow: 0 8px 25px #0005;
-}
-
-.photo-card img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-    cursor: pointer;
-}
-
-.photo-caption {
-    padding: 12px;
-    color: #ffe4ed;
-}
-
-/* REASONS */
-.reason-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-}
-
-.memory {
-    background: #ffffff12;
-    border: 1px solid #ffb6ca55;
-    border-radius: 18px;
-    padding: 25px;
-    line-height: 1.8;
-}
-
-.memory span {
-    display: block;
-    font-size: 2rem;
-    margin-bottom: 12px;
-}
-
-/* VIDEOS */
-.video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-.video-card {
-    background: #ffffff0b;
-    padding: 10px;
-    border: 1px solid #ffb6ca55;
-    border-radius: 18px;
-}
-
-.video-card video {
-    width: 100%;
-    border-radius: 12px;
-}
-
-.video-card p {
-    color: #ffe4ed;
-}
-
-/* MUSIC */
-.music-box {
-    max-width: 550px;
-    margin: auto;
-    padding: 30px;
-    border: 1px solid var(--gold);
-    border-radius: 22px;
-    background: #ffffff12;
-}
-
-.music-icon {
-    font-size: 3rem;
-}
-
-.music-box p {
-    color: #f4c9d6;
-}
-
-audio {
-    width: 100%;
-    margin-top: 15px;
-}
-
-/* FINAL MESSAGE */
-.final-message {
-    border: 1px solid #ffdf91aa;
-    border-radius: 25px;
-    padding: 35px 25px;
-    background: #ff91b515;
-}
-
-.final-message p {
-    line-height: 1.9;
-    color: #ffe4ed;
-}
-
-/* PHOTO VIEWER */
-#lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #08030bef;
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-#lightbox img {
-    max-width: 95%;
-    max-height: 85vh;
-    border-radius: 15px;
-    border: 2px solid var(--gold);
-}
-
-#lightbox .close {
-    position: absolute;
-    top: 20px;
-    right: 25px;
-    font-size: 2.5rem;
-    cursor: pointer;
-}
-
-footer {
-    color: #d8aab9;
-    margin: 65px 0 20px;
-    line-height: 1.8;
-}
-
-@media(max-width: 600px) {
-    .photo-card img {
-        height: 230px;
-    }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:
+ radial-gradient(ellipse at 15% 10%,#542044 0%,transparent 38%),
+ radial-gradient(ellipse at 85% 45%,#32102e 0%,transparent 35%),linear-gradient(145deg,#210b20,#090611 75%);
+ overflow-x:hidden}
+button{font:inherit}
+#snow,#sparkles,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 10px #fff;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translate3d(45px,110vh,0) rotate(360deg)}}
+.spark{position:absolute;color:var(--gold);animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+.float-heart{position:absolute;bottom:-40px;color:#ff9fca;animation:heartRise 8s linear forwards;text-shadow:0 0 15px #ff70a5}
+@keyframes heartRise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+#intro{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;position:relative;isolation:isolate}
+.intro-card{width:min(100%,650px);padding:30px 22px;position:relative}
+.intro-card:before{content:"";position:absolute;inset:0;border:1px solid #f8d98b55;border-radius:30px;background:linear-gradient(145deg,#ffffff0c,#ffffff02);box-shadow:0 25px 90px #0006;z-index:-1;backdrop-filter:blur(8px)}
+.kicker{font: .75rem/1.6 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.08;margin:20px 0;color:#fff0f6;text-shadow:0 0 25px #ff70a5aa}
+.subtitle{color:var(--muted);line-height:1.8;max-width:520px;margin:0 auto}
+.gift{width:250px;height:245px;margin:32px auto 22px;position:relative;filter:drop-shadow(0 24px 28px #0008);animation:giftBob 3.5s ease-in-out infinite}
+@keyframes giftBob{50%{transform:translateY(-8px)}}
+.box{position:absolute;bottom:0;left:15px;width:220px;height:150px;border:3px solid #ffe8b8;border-radius:12px;background:linear-gradient(135deg,#fa477f,#a20c45 75%);box-shadow:inset 0 0 30px #ffb6ca55;overflow:hidden}
+.box:before{content:"";position:absolute;left:88px;top:0;width:42px;height:100%;background:linear-gradient(90deg,#b47b2b,#fff0b0,#dca843)}
+.box:after{content:"✦  ♡  ✦";position:absolute;top:57px;left:0;width:100%;text-align:center;color:#ffe8a6;font-size:24px;letter-spacing:7px;text-shadow:0 0 12px #fff}
+.lid{position:absolute;top:48px;left:0;width:250px;height:52px;border:3px solid #fff0c8;border-radius:10px;background:linear-gradient(135deg,#ff9cba,#bd174f);z-index:3;transform-origin:left bottom;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.lid:before{content:"";position:absolute;left:101px;width:42px;height:100%;background:linear-gradient(90deg,#b47b2b,#fff0b0,#dca843)}
+.bow{position:absolute;top:8px;left:97px;width:58px;height:42px;z-index:4}
+.bow:before,.bow:after{content:"";position:absolute;width:34px;height:28px;border:9px solid #ffe6a0;border-radius:50%;filter:drop-shadow(0 0 5px #ffe6a0)}
+.bow:before{transform:rotate(25deg)}.bow:after{left:25px;transform:rotate(65deg)}
+.gift.open .lid{transform:translate(-38px,-110px) rotate(-38deg)}
+.gift.open{animation:none}
+.gift-label{color:var(--gold);font: .8rem Arial,sans-serif;letter-spacing:2px}
+.btn{border:1px solid #fff1c2;border-radius:50px;padding:15px 28px;background:linear-gradient(135deg,#ffe8a5,#ff9fca);color:#471027;font-weight:bold;cursor:pointer;box-shadow:0 8px 30px #ff9fca33;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 35px #ff9fca55}
+.btn:disabled{opacity:.65;cursor:wait}
+#surprise{display:none;max-width:1150px;margin:auto;padding:55px 18px 80px;animation:reveal 1.2s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:15px 10px 40px}
+.hero h2{font-size:clamp(2rem,6vw,4rem);color:var(--pink);text-shadow:0 0 20px #ff70a555}
+.note{max-width:800px;margin:22px auto;color:#f7dce7;line-height:1.95;font-size:1.08rem}
+.section{margin:75px auto;text-align:center}
+.section h3{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--gold);margin-bottom:14px}
+.desc{color:var(--muted);line-height:1.75;max-width:720px;margin:0 auto 28px}
+.panel{border:1px solid #f8d98b44;background:linear-gradient(145deg,#ffffff0c,#ffffff03);border-radius:25px;padding:clamp(22px,5vw,38px);box-shadow:0 15px 45px #0004}
+.letter-wrap{max-width:760px;margin:auto}
+.envelope{width:min(100%,330px);height:210px;margin:25px auto;position:relative;cursor:pointer;perspective:800px}
+.env-base{position:absolute;inset:0;background:linear-gradient(145deg,#a52252,#64132f);border:2px solid #f8d98b;border-radius:12px;box-shadow:0 15px 35px #0005}
+.env-base:after{content:"♡";position:absolute;left:0;right:0;top:65px;font-size:65px;color:#f8d98b}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:60%;background:linear-gradient(135deg,#d63c70,#8c1745);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.letter-paper{position:absolute;left:8%;width:84%;bottom:8px;height:75%;background:#fff4e9;color:#54152f;padding:18px 15px;border-radius:7px;line-height:1.5;transform:translateY(0);transition:transform 1s;overflow:hidden;z-index:2}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter-paper{transform:translateY(-85px);height:100%;overflow:visible}
+.letter-text{max-width:720px;margin:20px auto;color:#ffe7ef;line-height:1.9;min-height:130px;text-align:left}
+.letter-text p{white-space:pre-wrap}
+.heart-button{width:125px;height:125px;border:0;background:transparent;font-size:95px;cursor:pointer;filter:drop-shadow(0 0 15px #ff4d93);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.reason-reveal{min-height:95px;max-width:650px;margin:20px auto;padding:25px;border:1px solid #ff9fca66;border-radius:20px;background:#ffffff0b;color:#ffe5ee;font-size:1.15rem;line-height:1.8}
+.reason-count{color:var(--gold);font: .9rem Arial,sans-serif}
+.photo-grid,.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:25px}
+.photo-card,.video-card{padding:9px;border:1px solid #f8d98b55;border-radius:18px;background:#ffffff0a;box-shadow:0 10px 28px #0004}
+.photo-card img{width:100%;height:270px;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
+.photo-caption,.video-card p{color:#ffe4ed;padding:10px 6px;line-height:1.6}
+.video-card video{width:100%;border-radius:12px;max-height:420px;background:#000}
+.music-box{max-width:560px;margin:auto}
+.music-icon{font-size:3rem}
+audio{width:100%;margin-top:15px}
+.future-scene{position:relative;min-height:370px;overflow:hidden;border-radius:25px;border:1px solid #b9a4ff55;background:radial-gradient(ellipse at 50% 100%,#5b286b,#15102d 65%,#090713);padding:35px 20px}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff;animation:twinkle 2s infinite}
+.future-lines{position:relative;z-index:2;max-width:650px;margin:auto}
+.future-line{font-size:clamp(1.1rem,3vw,1.5rem);line-height:1.8;color:#f7e8ff;margin:18px 0;opacity:0;transform:translateY(15px);transition:all .8s}
+.future-line.visible{opacity:1;transform:none}
+.final-card{max-width:800px;margin:auto;border:1px solid #f8d98b88;border-radius:28px;padding:35px 25px;background:linear-gradient(135deg,#ff9fca15,#f8d98b0c);box-shadow:0 0 55px #ff9fca12}
+.final-reveal{display:none;margin-top:25px;line-height:2;color:#ffe5ee;font-size:1.1rem;animation:reveal 1.3s ease}
+footer{text-align:center;color:#d9adbd;line-height:1.8;margin:65px 0 15px}
+#lightbox{display:none;position:fixed;inset:0;background:#08030bf0;z-index:100;align-items:center;justify-content:center;padding:20px}
+#lightbox img{max-width:95%;max-height:85vh;border-radius:15px;border:2px solid var(--gold)}
+#lightbox .close{position:absolute;top:15px;right:25px;font-size:2.5rem;cursor:pointer}
+@media(max-width:600px){.photo-card img{height:230px}.section{margin:55px auto}.intro-card{padding:28px 14px}.gift{transform:scale(.92);margin:20px auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div id="snow"></div><div id="sparkles"></div><div id="hearts"></div>
 
-<div id="snow"></div>
-
-<!-- FIRST SCREEN -->
 <section id="intro">
-    <div class="gift-wrap">
-
-        <div class="kicker">A little Christmas surprise made with love</div>
-
-        <h1>Merry Christmas,<br>My Love ❤️</h1>
-
-        <p class="subtitle">
-            There's something special waiting inside this gift...
-        </p>
-
-        <div class="gift" id="gift">
-            <div class="bow"></div>
-            <div class="lid"></div>
-            <div class="box"></div>
-        </div>
-
-        <p class="gift-label">✦ A PRESENT MADE JUST FOR YOU ✦</p>
-
-        <p class="subtitle">
-            Click the button below to open your surprise 🎁
-        </p>
-
-        <button id="openBtn">Open My Gift ❤️</button>
-
+  <div class="intro-card">
+    <div class="kicker">A little Christmas magic, made with love</div>
+    <h1>Merry Christmas,<br>My Love ❤️</h1>
+    <p class="subtitle">A little gift for the girl who makes my world brighter.<br>There's something special waiting inside…</p>
+    <div class="gift" id="gift" aria-label="Christmas gift box">
+      <div class="bow"></div><div class="lid"></div><div class="box"></div>
     </div>
+    <p class="gift-label">✦ A PRESENT MADE JUST FOR YOU ✦</p>
+    <p class="subtitle" style="margin:14px auto 22px">Take a breath, make a little wish, and open your surprise 🎁</p>
+    <button class="btn" id="openBtn">Open My Gift ❤️</button>
+  </div>
 </section>
 
-<!-- SURPRISE CONTENT -->
 <main id="surprise">
-
-    <div class="kicker">Made especially for you</div>
-
+  <header class="hero">
+    <div class="kicker">A little world made especially for you</div>
     <h2>Merry Christmas, Beautiful ❤️</h2>
+    <p class="note">This little website is a gift from my heart to yours. Every picture, every memory, every little moment we share means more to me than words can say. I hope this surprise makes you smile as much as you make me smile. You are special to me, today and always. ❤️</p>
+  </header>
 
-    <p class="note">
-        This little website is a gift from my heart to yours.
-        Every picture, every memory, every little moment we share
-        means more to me than words can say.
-        I can't wait to fill this page with our story.
-        You are special to me, and I hope this little surprise
-        makes you smile as much as you make me smile.
-        I love you. ❤️
-    </p>
-
-    <div class="section">
-        <h3>Our Beautiful Memories 📸</h3>
-        <p class="section-description">
-            Every picture tells a story, and every story reminds me
-            how lucky I am to have you. ❤️
-        </p>
-
-        <div class="photo-grid">
-
-            <div class="photo-card">
-                <img src="DecoPic_20260816_123329.jpg" alt="Our memory" onclick="showPhoto(this.src)">
-                <div class="photo-caption">A beautiful memory ❤️</div>
-            </div>
-
-            <div class="photo-card">
-                <img src="Locket_1744718635335_38.jpg" alt="Our memory" onclick="showPhoto(this.src)">
-                <div class="photo-caption">One of my favourites 💕</div>
-            </div>
-
-            <div class="photo-card">
-                <img src="Screenshot_20250505-173036_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
-                <div class="photo-caption">A moment to remember ✨</div>
-            </div>
-
-            <div class="photo-card">
-                <img src="Screenshot_20250701-193317_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
-                <div class="photo-caption">Little pieces of happiness ❤️</div>
-            </div>
-
-            <div class="photo-card">
-                <img src="Screenshot_20260131_174936_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
-                <div class="photo-caption">My favourite person 🥰</div>
-            </div>
-
-            <div class="photo-card">
-                <img src="Snapchat-136448146.jpg" alt="Our memory" onclick="showPhoto(this.src)">
-                <div class="photo-caption">Forever a special memory 💗</div>
-            </div>
-
-        </div>
+  <section class="section panel">
+    <h3>A Letter From My Heart 💌</h3>
+    <p class="desc">Tap the envelope and let me tell you something.</p>
+    <div class="letter-wrap">
+      <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Open love letter">
+        <div class="env-base"></div><div class="letter-paper">A little letter for you… 💗</div><div class="env-flap"></div>
+      </div>
+      <div class="letter-text" id="letterText"></div>
     </div>
+  </section>
 
-    <div class="section">
-        <h3>Reasons I Love You 💌</h3>
+  <section class="section">
+    <h3>50 Little Reasons I Love You ❤️</h3>
+    <p class="desc">Tap the heart to discover another reason. There are 50 waiting for you.</p>
+    <div class="reason-reveal" id="reasonReveal">Every little thing about you gives me another reason to smile. 💕</div>
+    <button class="heart-button" id="reasonBtn" aria-label="Reveal a reason">❤️</button>
+    <div class="reason-count" id="reasonCount">0 of 50 reasons discovered</div>
+  </section>
 
-        <div class="reason-grid">
-            <div class="memory"><span>❤️</span>Your beautiful smile and the way you brighten my day.</div>
-            <div class="memory"><span>🌹</span>The way you make ordinary moments feel special.</div>
-            <div class="memory"><span>✨</span>Your heart, your kindness, and simply being you.</div>
-            <div class="memory"><span>🥰</span>The happiness I feel whenever I get to talk to you.</div>
-            <div class="memory"><span>💗</span>The little things you do that make me fall for you again.</div>
-            <div class="memory"><span>🫶</span>Simply because you are you, and that's more than enough.</div>
-        </div>
+  <section class="section">
+    <h3>Our Beautiful Memories 📸</h3>
+    <p class="desc">Every picture holds a little piece of our story.</p>
+    <div class="photo-grid">
+      <div class="photo-card"><img src="DecoPic_20260816_123329.jpg" alt="A beautiful memory" onclick="showPhoto(this.src)"><div class="photo-caption">A moment I will always treasure ❤️</div></div>
+      <div class="photo-card"><img src="Locket_1744718635335_38.jpg" alt="A lovely memory" onclick="showPhoto(this.src)"><div class="photo-caption">One of my favourite memories 💕</div></div>
+      <div class="photo-card"><img src="Screenshot_20250505-173036_WhatsApp.jpg" alt="A special moment" onclick="showPhoto(this.src)"><div class="photo-caption">You make every moment beautiful ✨</div></div>
+      <div class="photo-card"><img src="Screenshot_20250701-193317_WhatsApp.jpg" alt="A happy memory" onclick="showPhoto(this.src)"><div class="photo-caption">A memory that makes me smile 🥰</div></div>
+      <div class="photo-card"><img src="Screenshot_20260131_174936_WhatsApp.jpg" alt="My favourite person" onclick="showPhoto(this.src)"><div class="photo-caption">My favourite person 🥰</div></div>
+      <div class="photo-card"><img src="Snapchat-136448146.jpg" alt="A special memory" onclick="showPhoto(this.src)"><div class="photo-caption">Forever a special memory 💗</div></div>
     </div>
+  </section>
 
-    <div class="section">
-        <h3>Our Little Moments 🎬</h3>
-
-        <p class="section-description">
-            Some memories deserve to be watched over and over again.
-        </p>
-
-        <div class="video-grid">
-
-            <div class="video-card">
-                <video controls playsinline preload="metadata">
-                    <source src="20250506_172013.mp4" type="video/mp4">
-                </video>
-                <p>A little moment to remember ❤️</p>
-            </div>
-
-            <div class="video-card">
-                <video controls playsinline preload="metadata">
-                    <source src="Snapchat-1668853914.mp4" type="video/mp4">
-                </video>
-                <p>Another beautiful memory 💕</p>
-            </div>
-
-            <div class="video-card">
-                <video controls playsinline preload="metadata">
-                    <source src="Snapchat-1920587865.mp4" type="video/mp4">
-                </video>
-                <p>Moments that make me smile ✨</p>
-            </div>
-
-            <div class="video-card">
-                <video controls playsinline preload="metadata">
-                    <source src="Snapchat-929166309.mp4" type="video/mp4">
-                </video>
-                <p>More memories with you 🥰</p>
-            </div>
-
-        </div>
+  <section class="section">
+    <h3>Our Little Moments 🎬</h3>
+    <p class="desc">Some memories deserve to be watched over and over again.</p>
+    <div class="video-grid">
+      <div class="video-card"><video controls playsinline preload="metadata"><source src="20250506_172013.mp4" type="video/mp4"></video><p>A little moment to remember ❤️</p></div>
+      <div class="video-card"><video controls playsinline preload="metadata"><source src="Snapchat-1668853914.mp4" type="video/mp4"></video><p>Another beautiful memory 💕</p></div>
+      <div class="video-card"><video controls playsinline preload="metadata"><source src="Snapchat-1920587865.mp4" type="video/mp4"></video><p>Moments that make me smile ✨</p></div>
+      <div class="video-card"><video controls playsinline preload="metadata"><source src="Snapchat-929166309.mp4" type="video/mp4"></video><p>More memories with you 🥰</p></div>
     </div>
+  </section>
 
-    <div class="section">
-        <h3>A Song From My Heart 🎵</h3>
-
-        <div class="music-box">
-            <div class="music-icon">🎶</div>
-            <h3>Stormy Sweater</h3>
-            <p>A song playing just for you. ❤️</p>
-
-            <audio id="loveSong" controls loop>
-                <source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg">
-            </audio>
-        </div>
+  <section class="section panel">
+    <h3>A Song From My Heart 🎵</h3>
+    <div class="music-box"><div class="music-icon">🎶</div><h3 style="color:var(--pink)">Stormy Sweater</h3><p class="desc">A song playing just for you. ❤️</p>
+      <audio id="loveSong" controls loop><source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg"></audio>
     </div>
+  </section>
 
-    <div class="section">
-        <div class="final-message">
-            <h3>One More Thing… ❤️</h3>
-
-            <p>
-                Thank you for being part of my life.
-                Thank you for the smiles, the memories,
-                the laughter, and all the little things
-                that make you special.
-
-                I hope this Christmas brings you happiness,
-                peace, beautiful surprises, and everything
-                your heart wishes for.
-
-                No matter how many pictures we take
-                or how many memories we create,
-                I hope we keep making beautiful moments together.
-
-                Merry Christmas, my love. ❤️
-            </p>
-
-            <h2>Forever With Love 💗</h2>
-        </div>
+  <section class="section">
+    <h3>Our Story Isn't Finished Yet… 🌌</h3>
+    <p class="desc">A few dreams and little wishes for all the chapters we haven't lived yet.</p>
+    <div class="future-scene" id="futureScene">
+      <div class="future-lines">
+        <p class="future-line">More laughter, more late-night talks, and more little moments that become our favourite memories.</p>
+        <p class="future-line">More adventures, new places, and holding hands through every season.</p>
+        <p class="future-line">More Christmases together, with new stories to tell and new reasons to smile.</p>
+        <p class="future-line">Growing, learning, supporting each other, and choosing kindness and love along the way.</p>
+        <p class="future-line">And whatever the future brings, I hope we keep making beautiful memories together. ❤️</p>
+      </div>
     </div>
+  </section>
 
-    <footer>
-        Made with love, just for you ❤️<br>
-        Christmas 2026 🎄
-    </footer>
-
+  <section class="section">
+    <div class="final-card">
+      <div class="kicker">Before you go…</div>
+      <h3>There's One Last Surprise 💍</h3>
+      <p class="desc">I saved one more little message just for you. Ready?</p>
+      <button class="btn" id="finalBtn">One Last Thing… ❤️</button>
+      <div class="final-reveal" id="finalReveal">
+        <h2 style="color:var(--pink)">If I could choose again, I'd still choose you. ❤️</h2>
+        <p>Thank you for being part of my life. Thank you for the smiles, the memories, the laughter, and all the little things that make you special. I hope this Christmas brings you happiness, peace, beautiful surprises, and everything your heart wishes for.</p>
+        <p>I don't know every page the future will bring, but I know I want to keep filling it with moments that make us smile. You mean so much to me, and I hope you never forget that.</p>
+        <p><strong>Merry Christmas, my love. ❤️</strong><br>With all my love, always. 💗</p>
+      </div>
+    </div>
+  </section>
+  <footer>Made with love, just for you ❤️<br>Christmas 2026 🎄</footer>
 </main>
 
-<!-- PHOTO VIEWER -->
-<div id="lightbox" onclick="closePhoto()">
-    <span class="close">&times;</span>
-    <img id="lightboxImage" src="" alt="Expanded memory">
-</div>
+<div id="lightbox" onclick="closePhoto()"><span class="close">&times;</span><img id="lightboxImage" src="" alt="Expanded memory"></div>
 
 <script>
-
-/* CREATE SNOW */
-const snow = document.getElementById("snow");
-
-for (let i = 0; i < 120; i++) {
-    const flake = document.createElement("span");
-    flake.className = "flake";
-    flake.textContent = Math.random() > 0.5 ? "❄" : "❅";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (8 + Math.random() * 19) + "px";
-    flake.style.animationDuration = (6 + Math.random() * 12) + "s";
-    flake.style.animationDelay = (-Math.random() * 18) + "s";
-    snow.appendChild(flake);
+const snow=document.getElementById('snow');
+for(let i=0;i<95;i++){
+  const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'❅';
+  f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*17)+'px';
+  f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.opacity=.25+Math.random()*.65;snow.appendChild(f);
 }
-
-/* OPEN GIFT ONLY WHEN BUTTON IS CLICKED */
-const openBtn = document.getElementById("openBtn");
-const gift = document.getElementById("gift");
-const intro = document.getElementById("intro");
-const surprise = document.getElementById("surprise");
-const song = document.getElementById("loveSong");
-
-let opened = false;
-
-openBtn.addEventListener("click", async function () {
-
-    if (opened) return;
-    opened = true;
-
-    openBtn.disabled = true;
-    openBtn.textContent = "Opening your surprise... ❤️";
-
-    gift.classList.add("open");
-
-    /* Start music directly from the button click */
-    try {
-        song.volume = 0.8;
-        await song.play();
-    } catch (error) {
-        console.log("The browser blocked automatic playback. Use the music controls.");
-    }
-
-    /* Reveal the page after the gift animation */
-    setTimeout(function () {
-        intro.style.display = "none";
-        surprise.style.display = "block";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "instant"
-        });
-    }, 1100);
-
+const sparkleLayer=document.getElementById('sparkles');
+for(let i=0;i<45;i++){const s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.fontSize=(8+Math.random()*13)+'px';sparkleLayer.appendChild(s)}
+const openBtn=document.getElementById('openBtn'),gift=document.getElementById('gift'),intro=document.getElementById('intro'),surprise=document.getElementById('surprise'),song=document.getElementById('loveSong');
+let opened=false;
+openBtn.addEventListener('click',async()=>{
+ if(opened)return;opened=true;openBtn.disabled=true;openBtn.textContent='Opening your surprise… ❤️';gift.classList.add('open');
+ try{song.volume=.75;await song.play()}catch(e){console.log('Playback may need the music controls on this browser.')}
+ setTimeout(()=>{intro.style.display='none';surprise.style.display='block';window.scrollTo({top:0,behavior:'instant'});revealFuture()},1450);
 });
-
-/* PHOTO VIEWER */
-function showPhoto(src) {
-    document.getElementById("lightboxImage").src = src;
-    document.getElementById("lightbox").style.display = "flex";
-}
-
-function closePhoto() {
-    document.getElementById("lightbox").style.display = "none";
-}
-
-/* PAUSE OTHER VIDEOS WHEN ONE PLAYS */
-const videos = document.querySelectorAll("video");
-
-videos.forEach(video => {
-    video.addEventListener("play", function () {
-        videos.forEach(other => {
-            if (other !== video) {
-                other.pause();
-            }
-        });
-    });
-});
-
+const letter=`Hey, my love. ❤️\n\nIf you're reading this, it means you've just opened a little gift I made with all my heart. I wish I could be right there to see your smile and hold you close.\n\nYou make ordinary moments feel special, and the memories we share mean more to me than I can always explain. I hope this little surprise reminds you how loved, appreciated, and beautiful you are.\n\nMerry Christmas, my favourite person. Thank you for being you. And if I had to choose again, I'd still choose you. ❤️`;
+const envelope=document.getElementById('envelope'),letterText=document.getElementById('letterText');let letterOpened=false;
+function openLetter(){if(letterOpened)return;letterOpened=true;envelope.classList.add('open');letterText.innerHTML='<p></p>';const p=letterText.querySelector('p');let i=0;const timer=setInterval(()=>{p.textContent=letter.slice(0,i++);if(i>letter.length)clearInterval(timer)},32)}
+envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+const reasons=[
+'Your beautiful smile and the way it brightens my day.','The kindness in your heart.','The way you make ordinary moments feel special.','Your laugh—it can make a hard day feel lighter.','How lovely you are, inside and out.','The happiness I feel when your name appears on my phone.','Your little habits that make you uniquely you.','The way you can make me smile without even trying.','Your beautiful eyes.','How much warmth you bring into my life.',
+'The way you care about the people you love.','Your honesty and your realness.','The sound of your voice.','The little moments we get to share.','How you make me look forward to tomorrow.','Your strength, even on difficult days.','Your softness and your tenderness.','The way you make me feel appreciated.','Your playful side.','The memories we have already made.',
+'The memories we still have waiting for us.','Your beautiful mind and the way you think.','How you inspire me to be better.','The way you can turn a simple day into a good one.','Your patience.','The comfort of talking to you.','Your thoughtful little gestures.','The way you make me feel close to you.','Your confidence when you shine.','The way you keep being yourself.',
+'Your hugs and the feeling of being close.','The way you make me miss you when we are apart.','Your dreams and ambitions.','The joy of making you laugh.','Your sweet messages.','The way we can create our own little memories.','Your beautiful energy.','How special it feels to celebrate you.','Your ability to surprise me.','The way you make love feel warm and hopeful.',
+'The trust we keep building.','The conversations I wish could last longer.','The silly things we laugh about.','The way you make moments worth remembering.','Your beautiful imperfections—they make you human and unique.','The chance to keep learning about you.','The hope of sharing more adventures.','The way you bring colour into my world.','All the little reasons I discover every day.','Simply because you are you, and that is more than enough. ❤️'
+];
+let reasonIndex=0;const reasonBtn=document.getElementById('reasonBtn'),reasonReveal=document.getElementById('reasonReveal'),reasonCount=document.getElementById('reasonCount');
+reasonBtn.addEventListener('click',()=>{if(reasonIndex<reasons.length){reasonReveal.textContent=reasons[reasonIndex];reasonIndex++;reasonCount.textContent=reasonIndex+' of 50 reasons discovered'}else{reasonReveal.textContent='And even these 50 reasons could never explain all the ways you are special to me. ❤️';}});
+function revealFuture(){document.querySelectorAll('.future-line').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),i*950));}
+const finalBtn=document.getElementById('finalBtn'),finalReveal=document.getElementById('finalReveal'),hearts=document.getElementById('hearts');finalBtn.addEventListener('click',()=>{finalReveal.style.display='block';finalBtn.textContent='A little love, just for you ❤️';for(let i=0;i<35;i++){setTimeout(()=>{const h=document.createElement('span');h.className='float-heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'%';h.style.fontSize=(16+Math.random()*28)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';hearts.appendChild(h);setTimeout(()=>h.remove(),10000)},i*90)}});
+function showPhoto(src){document.getElementById('lightboxImage').src=src;document.getElementById('lightbox').style.display='flex'}
+function closePhoto(){document.getElementById('lightbox').style.display='none'}
+const videos=document.querySelectorAll('video');videos.forEach(v=>v.addEventListener('play',()=>videos.forEach(other=>{if(other!==v)other.pause()})));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
 </script>
-
 </body>
 </html>
