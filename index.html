@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -136,6 +137,11 @@ h1 {
 .btn:hover {
   transform:translateY(-3px) scale(1.04);
   box-shadow:0 12px 40px #ff9fc877;
+}
+
+.btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
 }
 
 /* 3D GIFT */
@@ -596,6 +602,131 @@ footer {
   cursor:pointer;
 }
 
+/* OUR LOVE GAME */
+
+.game-section {
+  margin:80px auto;
+  text-align:center;
+}
+
+.game-card {
+  max-width:800px;
+  margin:25px auto;
+  padding:clamp(22px,5vw,40px);
+  border:1px solid #ffe0a077;
+  border-radius:28px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff04);
+  box-shadow:0 15px 50px #0005;
+}
+
+.game-badge {
+  color:var(--gold);
+  font:12px Arial,sans-serif;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+.game-question {
+  font-size:clamp(1.3rem,4vw,2rem);
+  color:#ffe5ef;
+  line-height:1.5;
+  margin:20px 0;
+}
+
+.game-options {
+  display:grid;
+  gap:12px;
+  max-width:550px;
+  margin:25px auto;
+}
+
+.game-option {
+  padding:15px;
+  border:1px solid #ffb5d477;
+  border-radius:15px;
+  background:#ffffff0b;
+  color:white;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.game-option:hover {
+  background:#ff9bc733;
+  transform:translateY(-3px);
+}
+
+.game-option:disabled {
+  cursor:not-allowed;
+  opacity:.85;
+}
+
+.game-feedback {
+  min-height:55px;
+  color:var(--gold);
+  line-height:1.7;
+  margin:15px auto;
+}
+
+.game-progress {
+  color:#ffd6e7;
+  font:13px Arial,sans-serif;
+}
+
+.challenge-box {
+  max-width:600px;
+  margin:20px auto;
+  padding:25px;
+  border-radius:20px;
+  background:#ffffff0b;
+  border:1px solid #ffe0a055;
+}
+
+.riddle-answer {
+  width:100%;
+  max-width:350px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid var(--gold);
+  background:#ffffff12;
+  color:white;
+  margin:15px auto;
+  font:inherit;
+  text-align:center;
+}
+
+.riddle-answer::placeholder {
+  color:#e8c6d5;
+}
+
+.hidden-heart {
+  display:inline-block;
+  font-size:35px;
+  margin:12px;
+  cursor:pointer;
+  transition:.3s;
+  animation:pulse 1.5s infinite;
+}
+
+.hidden-heart:hover {
+  transform:scale(1.5);
+}
+
+.game-gift {
+  font-size:85px;
+  animation:giftFloat 2s infinite;
+  margin:20px;
+}
+
+.game-complete {
+  color:var(--gold);
+  font-size:1.2rem;
+  line-height:1.8;
+}
+
+.game-hidden {
+  display:none!important;
+}
+
 @media(max-width:600px) {
   .photo-card img { height:230px; }
   .section { margin:55px auto; }
@@ -611,6 +742,7 @@ footer {
   }
 }
 </style>
+
 </head>
 
 <body>
@@ -626,26 +758,27 @@ footer {
   <div class="intro-card">
     <div class="kicker">A Christmas surprise made with love</div>
 
-    <h1>Merry Christmas,<br>My Love ❤️</h1>
+<h1>Merry Christmas,<br>My Love ❤️</h1>
 
-    <p class="subtitle">
-      A little gift for the girl who makes my world brighter.<br>
-      There's something special waiting inside…
-    </p>
+<p class="subtitle">
+  A little gift for the girl who makes my world brighter.<br>
+  There's something special waiting inside…
+</p>
 
-    <div class="gift" id="gift">
-      <div class="bow"></div>
-      <div class="gift-lid"></div>
-      <div class="gift-box"></div>
-    </div>
+<div class="gift" id="gift">
+  <div class="bow"></div>
+  <div class="gift-lid"></div>
+  <div class="gift-box"></div>
+</div>
 
-    <p class="gift-label">✦ A PRESENT MADE JUST FOR YOU ✦</p>
+<p class="gift-label">✦ A PRESENT MADE JUST FOR YOU ✦</p>
 
-    <p class="subtitle" style="margin:15px auto 25px">
-      Take a breath, make a little wish, and open your surprise 🎁
-    </p>
+<p class="subtitle" style="margin:15px auto 25px">
+  Take a breath, make a little wish, and open your surprise 🎁
+</p>
 
-    <button class="btn" id="openBtn">Open My Gift ❤️</button>
+<button class="btn" id="openBtn">Open My Gift ❤️</button>
+
   </div>
 </section>
 
@@ -697,7 +830,7 @@ footer {
     Every little thing about you gives me another reason to smile. 💕
   </div>
 
-  <button class="heart-button" id="reasonBtn">❤️</button>
+<button class="heart-button" id="reasonBtn">❤️</button>
 
   <div class="reason-count" id="reasonCount">
     0 of 50 reasons discovered
@@ -715,35 +848,35 @@ footer {
 
   <div class="photo-grid">
 
-    <div class="photo-card">
-      <img src="DecoPic_20260816_123329.jpg" onclick="showPhoto(this.src)">
-      <div class="photo-caption">A moment I will always treasure ❤️</div>
-    </div>
+<div class="photo-card">
+  <img src="DecoPic_20260816_123329.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+  <div class="photo-caption">A moment I will always treasure ❤️</div>
+</div>
 
-    <div class="photo-card">
-      <img src="Locket_1744718635335_38.jpg" onclick="showPhoto(this.src)">
-      <div class="photo-caption">One of my favourite memories 💕</div>
-    </div>
+<div class="photo-card">
+  <img src="Locket_1744718635335_38.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+  <div class="photo-caption">One of my favourite memories 💕</div>
+</div>
 
-    <div class="photo-card">
-      <img src="Screenshot_20250505-173036_WhatsApp.jpg" onclick="showPhoto(this.src)">
-      <div class="photo-caption">You make every moment beautiful ✨</div>
-    </div>
+<div class="photo-card">
+  <img src="Screenshot_20250505-173036_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+  <div class="photo-caption">You make every moment beautiful ✨</div>
+</div>
 
-    <div class="photo-card">
-      <img src="Screenshot_20250701-193317_WhatsApp.jpg" onclick="showPhoto(this.src)">
-      <div class="photo-caption">A memory that makes me smile 🥰</div>
-    </div>
+<div class="photo-card">
+  <img src="Screenshot_20250701-193317_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+  <div class="photo-caption">A memory that makes me smile 🥰</div>
+</div>
 
-    <div class="photo-card">
-      <img src="Screenshot_20260131_174936_WhatsApp.jpg" onclick="showPhoto(this.src)">
-      <div class="photo-caption">My favourite person 🥰</div>
-    </div>
+<div class="photo-card">
+  <img src="Screenshot_20260131_174936_WhatsApp.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+  <div class="photo-caption">My favourite person 🥰</div>
+</div>
 
-    <div class="photo-card">
-      <img src="Snapchat-136448146.jpg" onclick="showPhoto(this.src)">
-      <div class="photo-caption">Forever a special memory 💗</div>
-    </div>
+<div class="photo-card">
+  <img src="Snapchat-136448146.jpg" alt="Our memory" onclick="showPhoto(this.src)">
+  <div class="photo-caption">Forever a special memory 💗</div>
+</div>
 
   </div>
 </section>
@@ -759,33 +892,33 @@ footer {
 
   <div class="video-grid">
 
-    <div class="video-card">
-      <video controls playsinline preload="metadata">
-        <source src="20250506_172013.mp4" type="video/mp4">
-      </video>
-      <p>A little moment to remember ❤️</p>
-    </div>
+<div class="video-card">
+  <video controls playsinline preload="metadata">
+    <source src="20250506_172013.mp4" type="video/mp4">
+  </video>
+  <p>A little moment to remember ❤️</p>
+</div>
 
-    <div class="video-card">
-      <video controls playsinline preload="metadata">
-        <source src="Snapchat-1668853914.mp4" type="video/mp4">
-      </video>
-      <p>Another beautiful memory 💕</p>
-    </div>
+<div class="video-card">
+  <video controls playsinline preload="metadata">
+    <source src="Snapchat-1668853914.mp4" type="video/mp4">
+  </video>
+  <p>Another beautiful memory 💕</p>
+</div>
 
-    <div class="video-card">
-      <video controls playsinline preload="metadata">
-        <source src="Snapchat-1920587865.mp4" type="video/mp4">
-      </video>
-      <p>Moments that make me smile ✨</p>
-    </div>
+<div class="video-card">
+  <video controls playsinline preload="metadata">
+    <source src="Snapchat-1920587865.mp4" type="video/mp4">
+  </video>
+  <p>Moments that make me smile ✨</p>
+</div>
 
-    <div class="video-card">
-      <video controls playsinline preload="metadata">
-        <source src="Snapchat-929166309.mp4" type="video/mp4">
-      </video>
-      <p>More memories with you 🥰</p>
-    </div>
+<div class="video-card">
+  <video controls playsinline preload="metadata">
+    <source src="Snapchat-929166309.mp4" type="video/mp4">
+  </video>
+  <p>More memories with you 🥰</p>
+</div>
 
   </div>
 </section>
@@ -798,13 +931,14 @@ footer {
   <div class="music-box">
     <div class="music-icon">🎶</div>
 
-    <h3 style="color:var(--pink)">Stormy Sweater</h3>
+<h3 style="color:var(--pink)">Stormy Sweater</h3>
 
-    <p class="desc">A song playing just for you. ❤️</p>
+<p class="desc">A song playing just for you. ❤️</p>
 
-    <audio id="loveSong" controls loop>
-      <source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg">
-    </audio>
+<audio id="loveSong" controls loop>
+  <source src="Stormy%20Sweater%20v2.mp3" type="audio/mpeg">
+</audio>
+
   </div>
 </section>
 
@@ -819,26 +953,26 @@ footer {
 
   <div class="future-scene">
 
-    <p class="future-line">
-      More laughter, more late-night talks, and more little moments
-      that become our favourite memories.
-    </p>
+<p class="future-line">
+  More laughter, more late-night talks, and more little moments
+  that become our favourite memories.
+</p>
 
-    <p class="future-line">
-      More adventures, new places, and holding hands through every season.
-    </p>
+<p class="future-line">
+  More adventures, new places, and holding hands through every season.
+</p>
 
-    <p class="future-line">
-      More Christmases together, with new stories to tell and new reasons to smile.
-    </p>
+<p class="future-line">
+  More Christmases together, with new stories to tell and new reasons to smile.
+</p>
 
-    <p class="future-line">
-      Growing, learning, supporting each other, and choosing kindness and love.
-    </p>
+<p class="future-line">
+  Growing, learning, supporting each other, and choosing kindness and love.
+</p>
 
-    <p class="future-line">
-      And whatever the future brings, I hope we keep making beautiful memories together. ❤️
-    </p>
+<p class="future-line">
+  And whatever the future brings, I hope we keep making beautiful memories together. ❤️
+</p>
 
   </div>
 </section>
@@ -848,46 +982,224 @@ footer {
 <section class="section">
   <div class="final-card">
 
-    <div class="kicker">Before you go…</div>
+<div class="kicker">Before you go…</div>
 
-    <h3>There's One Last Surprise 💍</h3>
+<h3>There's One Last Surprise 💍</h3>
+
+<p class="desc">
+  I saved one more little message just for you. Ready?
+</p>
+
+<button class="btn" id="finalBtn">
+  One Last Thing… ❤️
+</button>
+
+<div class="final-reveal" id="finalReveal">
+
+  <h2 style="color:var(--pink)">
+    If I could choose again, I'd still choose you. ❤️
+  </h2>
+
+  <p>
+    Thank you for being part of my life.
+    Thank you for the smiles, the memories, the laughter,
+    and all the little things that make you special.
+    I hope this Christmas brings you happiness, peace,
+    beautiful surprises, and everything your heart wishes for.
+  </p>
+
+  <p>
+    I don't know every page the future will bring,
+    but I know I want to keep filling it with moments
+    that make us smile.
+    You mean so much to me, and I hope you never forget that.
+  </p>
+
+  <p>
+    <strong>Merry Christmas, my love. ❤️</strong><br>
+    With all my love, always. 💗
+  </p>
+
+</div>
+
+  </div>
+</section>
+
+<!-- OUR LOVE GAME -->
+
+<section class="game-section">
+
+  <div class="kicker">A little extra surprise</div>
+
+  <h3 style="color:var(--gold);font-size:2.3rem">
+    The Quest to Unlock My Heart ❤️
+  </h3>
+
+  <p class="desc">
+    Thought the surprises were over? Not quite!
+    Let's see how well you know me. 😘
+  </p>
+
+  <div class="game-card" id="loveGame">
+
+<!-- QUIZ -->
+
+<div id="quizStage">
+
+  <div class="game-badge">LEVEL 1 · THE LOVE QUIZ</div>
+
+  <h3 class="game-question" id="questionText">
+    Ready to test how well you know me? 💕
+  </h3>
+
+  <div class="game-progress" id="quizProgress">
+    Question 1 of 8
+  </div>
+
+  <div class="game-options" id="quizOptions"></div>
+
+  <div class="game-feedback" id="quizFeedback">
+    Choose your answer, beautiful. ❤️
+  </div>
+
+  <button class="btn" id="startQuiz">
+    Start the Quiz 💗
+  </button>
+
+  <button class="btn game-hidden" id="nextQuestion">
+    Next Question →
+  </button>
+
+</div>
+
+<!-- QUIZ RESULTS -->
+
+<div id="quizResult" class="game-hidden">
+
+  <div class="game-badge">LEVEL 1 COMPLETED</div>
+
+  <h2 style="color:var(--pink)">You did it! 🥰</h2>
+
+  <h1 id="quizScore">0/8</h1>
+
+  <p class="game-complete" id="scoreMessage"></p>
+
+  <button class="btn" id="goChallenge">
+    Continue to the Challenges 🎁
+  </button>
+
+</div>
+
+<!-- CHALLENGES -->
+
+<div id="challengeStage" class="game-hidden">
+
+  <div class="game-badge">LEVEL 2 · THE CHRISTMAS CHALLENGE</div>
+
+  <h3 class="game-question">
+    First challenge: Solve My Little Riddle 💌
+  </h3>
+
+  <div class="challenge-box">
 
     <p class="desc">
-      I saved one more little message just for you. Ready?
+      I cannot be wrapped, but I can be given.
+      I cannot be bought, but I can be felt.
+      I make two hearts feel closer.
+      What am I?
     </p>
 
-    <button class="btn" id="finalBtn">
-      One Last Thing… ❤️
+    <input
+      class="riddle-answer"
+      id="riddleInput"
+      type="text"
+      placeholder="Type your answer..."
+    >
+
+    <br>
+
+    <button class="btn" id="checkRiddle">
+      Submit Answer ❤️
     </button>
 
-    <div class="final-reveal" id="finalReveal">
+    <p class="game-feedback" id="riddleFeedback"></p>
 
-      <h2 style="color:var(--pink)">
-        If I could choose again, I'd still choose you. ❤️
-      </h2>
-
-      <p>
-        Thank you for being part of my life.
-        Thank you for the smiles, the memories, the laughter,
-        and all the little things that make you special.
-        I hope this Christmas brings you happiness, peace,
-        beautiful surprises, and everything your heart wishes for.
-      </p>
-
-      <p>
-        I don't know every page the future will bring,
-        but I know I want to keep filling it with moments
-        that make us smile.
-        You mean so much to me, and I hope you never forget that.
-      </p>
-
-      <p>
-        <strong>Merry Christmas, my love. ❤️</strong><br>
-        With all my love, always. 💗
-      </p>
-
-    </div>
   </div>
+
+  <div id="heartChallenge" class="game-hidden">
+
+    <h3 class="game-question">
+      Next challenge: Find My Hidden Heart! 💗
+    </h3>
+
+    <p class="desc">
+      Somewhere among these hearts is your special one.
+      Find it to unlock your final gift!
+    </p>
+
+    <div id="heartContainer"></div>
+
+    <p class="game-feedback" id="heartFeedback">
+      Find the golden heart! ✨
+    </p>
+
+  </div>
+
+</div>
+
+<!-- FINAL GAME GIFT -->
+
+<div id="finalGameStage" class="game-hidden">
+
+  <div class="game-badge">FINAL LEVEL · YOUR GIFT</div>
+
+  <h2 style="color:var(--pink)">
+    You unlocked my heart! ❤️
+  </h2>
+
+  <p class="desc">
+    You've completed every challenge.
+    Now there's one final gift waiting for you.
+  </p>
+
+  <div class="game-gift" id="gameGift">🎁</div>
+
+  <button class="btn" id="openGameGift">
+    Open Your Final Gift 💝
+  </button>
+
+  <div id="gameGiftMessage" class="game-hidden">
+
+    <h2 style="color:var(--gold)">
+      My Favourite Gift Is You. ❤️
+    </h2>
+
+    <p class="game-complete">
+      No game, challenge or treasure could ever compare
+      to the happiness you bring into my life.
+
+      <br><br>
+
+      Thank you for being part of my story.
+      I hope we keep creating beautiful memories together.
+
+      <br><br>
+
+      Merry Christmas once again, my love. ❤️
+
+      <br><br>
+
+      I love you. 💗
+    </p>
+
+    <div style="font-size:45px">💗 💕 💖 💝</div>
+
+  </div>
+
+</div>
+
+  </div>
+
 </section>
 
 <footer>
@@ -897,334 +1209,8 @@ footer {
 
 </main>
 
-<div id="lightbox" onclick="closePhoto()">
-  <span class="close">&times;</span>
-  <img id="lightboxImage">
-</div>
+<div id="lightbox" onclick="closePhoto()">   <span class="close">&times;</span>   <img id="lightboxImage" alt="Enlarged memory"> </div>
 
-<script>
+<script>  /* FALLING SNOW */  const snow=document.getElementById("snow");  for(let i=0;i<100;i++){   const f=document.createElement("span");   f.className="flake";   f.textContent=Math.random()>.5?"❄":"❅";   f.style.left=Math.random()*100+"%";   f.style.fontSize=(8+Math.random()*17)+"px";   f.style.animationDuration=(7+Math.random()*13)+"s";   f.style.animationDelay=(-Math.random()*20)+"s";   f.style.opacity=.25+Math.random()*.7;   snow.appendChild(f); }  /* GOLD SPARKLES */  const sparkleLayer=document.getElementById("sparkles");  for(let i=0;i<50;i++){   const s=document.createElement("span");   s.className="spark";   s.textContent="✦";   s.style.left=Math.random()*100+"%";   s.style.top=Math.random()*100+"%";   s.style.animationDelay=Math.random()*3+"s";   s.style.fontSize=(8+Math.random()*14)+"px";   sparkleLayer.appendChild(s); }  /* GIFT OPENING + MUSIC */  const openBtn=document.getElementById("openBtn"); const gift=document.getElementById("gift"); const intro=document.getElementById("intro"); const surprise=document.getElementById("surprise"); const song=document.getElementById("loveSong");  let opened=false;  openBtn.addEventListener("click",async()=>{    if(opened)return;    opened=true;   openBtn.disabled=true;   openBtn.textContent="A little Christmas magic… ❤️";    document.body.classList.add("cinematic");   gift.classList.add("open");    try{     song.volume=.75;     await song.play();   }catch(error){     console.log("Music autoplay may be blocked. Use the music player if needed.");   }    setTimeout(()=>{     intro.style.opacity="0";     intro.style.transform="scale(.85)";      setTimeout(()=>{       intro.style.display="none";       surprise.style.display="block";       document.body.classList.remove("cinematic");        window.scrollTo({top:0,behavior:"instant"});        revealFuture();      },1000);    },1800);  });  /* LOVE LETTER */  const letter=`Hey, my love. ❤️  If you're reading this, it means you've just opened a little gift I made with all my heart. I wish I could be right there to see your smile and hold you close.  You make ordinary moments feel special, and the memories we share mean more to me than I can always explain.  I hope this little surprise reminds you how loved, appreciated, and beautiful you are.  Merry Christmas, my favourite person. Thank you for being you.  And if I had to choose again, I'd still choose you. ❤️`;  const envelope=document.getElementById("envelope"); const letterText=document.getElementById("letterText");  let letterOpened=false;  function openLetter(){    if(letterOpened)return;    letterOpened=true;   envelope.classList.add("open");    letterText.innerHTML="<p></p>";    const p=letterText.querySelector("p");   let i=0;    const timer=setInterval(()=>{     p.textContent=letter.slice(0,i++);     if(i>letter.length)clearInterval(timer);   },30);  }  envelope.addEventListener("click",openLetter);  envelope.addEventListener("keydown",e=>{   if(e.key==="Enter"||e.key===" "){     e.preventDefault();     openLetter();   } });  /* 50 REASONS */  const reasons=[  "Your beautiful smile and the way it brightens my day.", "The kindness in your heart.", "The way you make ordinary moments feel special.", "Your laugh—it can make a hard day feel lighter.", "How lovely you are, inside and out.", "The happiness I feel when your name appears on my phone.", "Your little habits that make you uniquely you.", "The way you can make me smile without even trying.", "Your beautiful eyes.", "How much warmth you bring into my life.",  "The way you care about the people you love.", "Your honesty and your realness.", "The sound of your voice.", "The little moments we get to share.", "How you make me look forward to tomorrow.", "Your strength, even on difficult days.", "Your softness and your tenderness.", "The way you make me feel appreciated.", "Your playful side.", "The memories we have already made.",  "The memories we still have waiting for us.", "Your beautiful mind and the way you think.", "How you inspire me to be better.", "The way you can turn a simple day into a good one.", "Your patience.", "The comfort of talking to you.", "Your thoughtful little gestures.", "The way you make me feel close to you.", "Your confidence when you shine.", "The way you keep being yourself.",  "Your hugs and the feeling of being close.", "The way you make me miss you when we are apart.", "Your dreams and ambitions.", "The joy of making you laugh.", "Your sweet messages.", "The way we can create our own little memories.", "Your beautiful energy.", "How special it feels to celebrate you.", "Your ability to surprise me.", "The way you make love feel warm and hopeful.",  "The trust we keep building.", "The conversations I wish could last longer.", "The silly things we laugh about.", "The way you make moments worth remembering.", "Your beautiful imperfections—they make you human and unique.", "The chance to keep learning about you.", "The hope of sharing more adventures.", "The way you bring colour into my world.", "All the little reasons I discover every day.", "Simply because you are you, and that is more than enough. ❤️"  ];  let reasonIndex=0;  const reasonBtn=document.getElementById("reasonBtn"); const reasonReveal=document.getElementById("reasonReveal"); const reasonCount=document.getElementById("reasonCount");  reasonBtn.addEventListener("click",()=>{    if(reasonIndex<reasons.length){      reasonReveal.textContent=reasons[reasonIndex];      reasonIndex++;      reasonCount.textContent=reasonIndex+" of 50 reasons discovered";    }else{      reasonReveal.textContent=     "And even these 50 reasons could never explain all the ways you are special to me. ❤️";    }  });  /* STAR ANIMATIONS */  function revealFuture(){    document.querySelectorAll(".future-line").forEach((el,i)=>{      setTimeout(()=>{       el.classList.add("visible");     },i*1000);    });    const scene=document.querySelector(".future-scene");    for(let i=0;i<70;i++){      const star=document.createElement("span");      star.style.position="absolute";     star.style.width="3px";     star.style.height="3px";     star.style.borderRadius="50%";     star.style.background="white";     star.style.boxShadow="0 0 10px white";     star.style.left=Math.random()*100+"%";     star.style.top=Math.random()*100+"%";     star.style.animation="twinkle "+(1+Math.random()*3)+"s infinite";      scene.appendChild(star);    }  }  /* FINAL SURPRISE */  const finalBtn=document.getElementById("finalBtn"); const finalReveal=document.getElementById("finalReveal"); const hearts=document.getElementById("hearts");  finalBtn.addEventListener("click",()=>{    finalReveal.style.display="block";    finalBtn.textContent="A little love, just for you ❤️";    for(let i=0;i<40;i++){      setTimeout(()=>{        const h=document.createElement("span");        h.className="heart-float";       h.textContent=Math.random()>.5?"♥":"♡";       h.style.left=Math.random()*100+"%";       h.style.fontSize=(16+Math.random()*30)+"px";       h.style.animationDuration=(5+Math.random()*5)+"s";        hearts.appendChild(h);        setTimeout(()=>h.remove(),10000);      },i*100);    }  });  /* THE QUEST TO UNLOCK MY HEART */  /* QUIZ QUESTIONS */  const quizQuestions = [    {     question:"What is the most beautiful thing about our story?",     answers:["The memories we make","The gifts we exchange","The pictures we take"],     correct:0   },    {     question:"What makes a simple moment special?",     answers:["Expensive things","Being together","Going shopping"],     correct:1   },    {     question:"What would I choose for a perfect date?",     answers:["A quiet moment together","A day without you","Doing nothing forever"],     correct:0   },    {     question:"What is something I never want us to run out of?",     answers:["Phone battery","Love and laughter","Internet data"],     correct:1   },    {     question:"What should we always make time for?",     answers:["Arguments","Ignoring each other","Making beautiful memories"],     correct:2   },    {     question:"What is the best part of having you in my life?",     answers:["Your presence","Your Wi-Fi password","Your phone"],     correct:0   },    {     question:"What would I love more of in our future?",     answers:["More distance","More beautiful moments together","More misunderstandings"],     correct:1   },    {     question:"If I had to choose again, what would I do?",     answers:["Choose someone else","Stay undecided","Choose you again"],     correct:2   }  ];  let currentQuestion=0; let quizPoints=0; let answered=false;  const quizStart=document.getElementById("startQuiz"); const questionText=document.getElementById("questionText"); const quizOptions=document.getElementById("quizOptions"); const quizFeedback=document.getElementById("quizFeedback"); const quizProgress=document.getElementById("quizProgress"); const nextQuestion=document.getElementById("nextQuestion");  quizStart.addEventListener("click",()=>{    quizStart.classList.add("game-hidden");    showQuestion();  });  function showQuestion(){    answered=false;    const q=quizQuestions[currentQuestion];    questionText.textContent=q.question;    quizProgress.textContent=     `Question ${currentQuestion+1} of ${quizQuestions.length}`;    quizFeedback.textContent="Choose your answer, beautiful. ❤️";    quizOptions.innerHTML="";    nextQuestion.classList.add("game-hidden");    q.answers.forEach((answer,index)=>{      const button=document.createElement("button");      button.className="game-option";     button.textContent=answer;      button.addEventListener("click",()=>{        if(answered)return;        answered=true;        document.querySelectorAll(".game-option").forEach(option=>{         option.disabled=true;       });        if(index===q.correct){          quizPoints++;          quizFeedback.textContent=           "Correct! You know me so well! 🥰";          button.style.background="#287d5144";        }else{          quizFeedback.textContent=           "Not quite! But I still love you. 😂❤️";          button.style.background="#a5225244";        }        nextQuestion.classList.remove("game-hidden");      });      quizOptions.appendChild(button);    });  }  nextQuestion.addEventListener("click",()=>{    currentQuestion++;    if(currentQuestion<quizQuestions.length){      showQuestion();    }else{      document.getElementById("quizStage")       .classList.add("game-hidden");      document.getElementById("quizResult")       .classList.remove("game-hidden");      document.getElementById("quizScore").textContent=       `${quizPoints}/${quizQuestions.length}`;      let message;      if(quizPoints===8){        message="Perfect score! You know me inside out! My heart is yours. 💖";      }else if(quizPoints>=5){        message="Not bad at all! You know me pretty well. More memories to make! 💕";      }else{        message="Looks like we need more quality time together! 😂❤️";      }      document.getElementById("scoreMessage").textContent=message;    }  });  /* MOVE TO CHRISTMAS CHALLENGES */  document.getElementById("goChallenge") .addEventListener("click",()=>{    document.getElementById("quizResult")     .classList.add("game-hidden");    document.getElementById("challengeStage")     .classList.remove("game-hidden");  });  /* ROMANTIC RIDDLE */  const riddleInput=document.getElementById("riddleInput"); const riddleFeedback=document.getElementById("riddleFeedback");  function checkRiddle(){    const answer=riddleInput.value.trim().toLowerCase();    if(     answer.includes("love") ||     answer.includes("affection") ||     answer.includes("connection")   ){      riddleFeedback.textContent=       "You got it! ❤️ Love is the answer!";      document.getElementById("heartChallenge")       .classList.remove("game-hidden");      createHiddenHearts();      document.getElementById("checkRiddle").disabled=true;     riddleInput.disabled=true;    }else{      riddleFeedback.textContent=       "Hmm... think about what connects two hearts. Try again! 💗";    }  }  document.getElementById("checkRiddle") .addEventListener("click",checkRiddle);  riddleInput.addEventListener("keydown",e=>{    if(e.key==="Enter")checkRiddle();  });  /* HIDDEN HEART CHALLENGE */  function createHiddenHearts(){    const container=document.getElementById("heartContainer");    container.innerHTML="";    const winningPosition=Math.floor(Math.random()*12);    for(let i=0;i<12;i++){      const heart=document.createElement("span");      heart.className="hidden-heart";     heart.textContent="♡";     heart.setAttribute("role","button");     heart.setAttribute("aria-label","Choose this heart");      heart.addEventListener("click",()=>{        if(i===winningPosition){          heart.textContent="💛";          document.getElementById("heartFeedback").textContent=           "YOU FOUND IT! Your final gift is unlocked! 🎁❤️";          container.querySelectorAll(".hidden-heart").forEach(item=>{           item.style.pointerEvents="none";         });          setTimeout(()=>{            document.getElementById("challengeStage")             .classList.add("game-hidden");            document.getElementById("finalGameStage")             .classList.remove("game-hidden");          },1000);        }else{          heart.textContent="💔";          document.getElementById("heartFeedback").textContent=           "Not this one! Keep searching, my love. 🥰";          heart.style.pointerEvents="none";        }      });      container.appendChild(heart);    }  }  /* OPEN FINAL GAME GIFT */  document.getElementById("openGameGift") .addEventListener("click",()=>{    const gift=document.getElementById("gameGift");    gift.textContent="💝";   gift.style.transform="scale(1.4)";    document.getElementById("openGameGift")     .classList.add("game-hidden");    document.getElementById("gameGiftMessage")     .classList.remove("game-hidden");    for(let i=0;i<25;i++){      setTimeout(()=>{        const heart=document.createElement("span");        heart.className="heart-float";       heart.textContent="♥";       heart.style.left=Math.random()*100+"%";       heart.style.fontSize=(20+Math.random()*25)+"px";       heart.style.animationDuration="6s";        hearts.appendChild(heart);        setTimeout(()=>heart.remove(),7000);      },i*120);    }  });  /* PHOTO LIGHTBOX */  function showPhoto(src){    document.getElementById("lightboxImage").src=src;    document.getElementById("lightbox").style.display="flex";  }  function closePhoto(){    document.getElementById("lightbox").style.display="none";  }  /* CLOSE PHOTO WITH ESCAPE */  document.addEventListener("keydown",e=>{    if(e.key==="Escape")closePhoto();  });  /* PAUSE OTHER VIDEOS */  const videos=document.querySelectorAll("video");  videos.forEach(v=>{    v.addEventListener("play",()=>{      videos.forEach(other=>{        if(other!==v)other.pause();      });    });  });  </script>
 
-/* FALLING SNOW */
-
-const snow=document.getElementById("snow");
-
-for(let i=0;i<100;i++){
-  const f=document.createElement("span");
-  f.className="flake";
-  f.textContent=Math.random()>.5?"❄":"❅";
-  f.style.left=Math.random()*100+"%";
-  f.style.fontSize=(8+Math.random()*17)+"px";
-  f.style.animationDuration=(7+Math.random()*13)+"s";
-  f.style.animationDelay=(-Math.random()*20)+"s";
-  f.style.opacity=.25+Math.random()*.7;
-  snow.appendChild(f);
-}
-
-/* GOLD SPARKLES */
-
-const sparkleLayer=document.getElementById("sparkles");
-
-for(let i=0;i<50;i++){
-  const s=document.createElement("span");
-  s.className="spark";
-  s.textContent="✦";
-  s.style.left=Math.random()*100+"%";
-  s.style.top=Math.random()*100+"%";
-  s.style.animationDelay=Math.random()*3+"s";
-  s.style.fontSize=(8+Math.random()*14)+"px";
-  sparkleLayer.appendChild(s);
-}
-
-/* GIFT OPENING + CINEMATIC LIGHT DIMMING */
-
-const openBtn=document.getElementById("openBtn");
-const gift=document.getElementById("gift");
-const intro=document.getElementById("intro");
-const surprise=document.getElementById("surprise");
-const song=document.getElementById("loveSong");
-
-let opened=false;
-
-openBtn.addEventListener("click",async()=>{
-
-  if(opened)return;
-
-  opened=true;
-  openBtn.disabled=true;
-  openBtn.textContent="A little Christmas magic… ❤️";
-
-  document.body.classList.add("cinematic");
-
-  gift.classList.add("open");
-
-  try{
-    song.volume=.75;
-    await song.play();
-  }catch(error){
-    console.log("Music autoplay may be blocked. Use the music player if needed.");
-  }
-
-  setTimeout(()=>{
-    intro.style.opacity="0";
-    intro.style.transform="scale(.85)";
-
-    setTimeout(()=>{
-      intro.style.display="none";
-      surprise.style.display="block";
-      document.body.classList.remove("cinematic");
-
-      window.scrollTo({top:0,behavior:"instant"});
-
-      revealFuture();
-
-    },1000);
-
-  },1800);
-
-});
-
-/* LOVE LETTER */
-
-const letter=`Hey, my love. ❤️
-
-If you're reading this, it means you've just opened a little gift I made with all my heart. I wish I could be right there to see your smile and hold you close.
-
-You make ordinary moments feel special, and the memories we share mean more to me than I can always explain.
-
-I hope this little surprise reminds you how loved, appreciated, and beautiful you are.
-
-Merry Christmas, my favourite person. Thank you for being you.
-
-And if I had to choose again, I'd still choose you. ❤️`;
-
-const envelope=document.getElementById("envelope");
-const letterText=document.getElementById("letterText");
-
-let letterOpened=false;
-
-function openLetter(){
-
-  if(letterOpened)return;
-
-  letterOpened=true;
-  envelope.classList.add("open");
-
-  letterText.innerHTML="<p></p>";
-
-  const p=letterText.querySelector("p");
-  let i=0;
-
-  const timer=setInterval(()=>{
-    p.textContent=letter.slice(0,i++);
-    if(i>letter.length)clearInterval(timer);
-  },30);
-
-}
-
-envelope.addEventListener("click",openLetter);
-
-envelope.addEventListener("keydown",e=>{
-  if(e.key==="Enter"||e.key===" "){
-    e.preventDefault();
-    openLetter();
-  }
-});
-
-/* 50 REASONS */
-
-const reasons=[
-
-"Your beautiful smile and the way it brightens my day.",
-"The kindness in your heart.",
-"The way you make ordinary moments feel special.",
-"Your laugh—it can make a hard day feel lighter.",
-"How lovely you are, inside and out.",
-"The happiness I feel when your name appears on my phone.",
-"Your little habits that make you uniquely you.",
-"The way you can make me smile without even trying.",
-"Your beautiful eyes.",
-"How much warmth you bring into my life.",
-
-"The way you care about the people you love.",
-"Your honesty and your realness.",
-"The sound of your voice.",
-"The little moments we get to share.",
-"How you make me look forward to tomorrow.",
-"Your strength, even on difficult days.",
-"Your softness and your tenderness.",
-"The way you make me feel appreciated.",
-"Your playful side.",
-"The memories we have already made.",
-
-"The memories we still have waiting for us.",
-"Your beautiful mind and the way you think.",
-"How you inspire me to be better.",
-"The way you can turn a simple day into a good one.",
-"Your patience.",
-"The comfort of talking to you.",
-"Your thoughtful little gestures.",
-"The way you make me feel close to you.",
-"Your confidence when you shine.",
-"The way you keep being yourself.",
-
-"Your hugs and the feeling of being close.",
-"The way you make me miss you when we are apart.",
-"Your dreams and ambitions.",
-"The joy of making you laugh.",
-"Your sweet messages.",
-"The way we can create our own little memories.",
-"Your beautiful energy.",
-"How special it feels to celebrate you.",
-"Your ability to surprise me.",
-"The way you make love feel warm and hopeful.",
-
-"The trust we keep building.",
-"The conversations I wish could last longer.",
-"The silly things we laugh about.",
-"The way you make moments worth remembering.",
-"Your beautiful imperfections—they make you human and unique.",
-"The chance to keep learning about you.",
-"The hope of sharing more adventures.",
-"The way you bring colour into my world.",
-"All the little reasons I discover every day.",
-"Simply because you are you, and that is more than enough. ❤️"
-
-];
-
-let reasonIndex=0;
-
-const reasonBtn=document.getElementById("reasonBtn");
-const reasonReveal=document.getElementById("reasonReveal");
-const reasonCount=document.getElementById("reasonCount");
-
-reasonBtn.addEventListener("click",()=>{
-
-  if(reasonIndex<reasons.length){
-
-    reasonReveal.textContent=reasons[reasonIndex];
-
-    reasonIndex++;
-
-    reasonCount.textContent=reasonIndex+" of 50 reasons discovered";
-
-  }else{
-
-    reasonReveal.textContent=
-    "And even these 50 reasons could never explain all the ways you are special to me. ❤️";
-
-  }
-
-});
-
-/* STAR ANIMATIONS */
-
-function revealFuture(){
-
-  document.querySelectorAll(".future-line").forEach((el,i)=>{
-
-    setTimeout(()=>{
-      el.classList.add("visible");
-    },i*1000);
-
-  });
-
-  const scene=document.querySelector(".future-scene");
-
-  for(let i=0;i<70;i++){
-
-    const star=document.createElement("span");
-
-    star.style.position="absolute";
-    star.style.width="3px";
-    star.style.height="3px";
-    star.style.borderRadius="50%";
-    star.style.background="white";
-    star.style.boxShadow="0 0 10px white";
-    star.style.left=Math.random()*100+"%";
-    star.style.top=Math.random()*100+"%";
-    star.style.animation="twinkle "+(1+Math.random()*3)+"s infinite";
-
-    scene.appendChild(star);
-
-  }
-
-}
-
-/* FINAL SURPRISE */
-
-const finalBtn=document.getElementById("finalBtn");
-const finalReveal=document.getElementById("finalReveal");
-const hearts=document.getElementById("hearts");
-
-finalBtn.addEventListener("click",()=>{
-
-  finalReveal.style.display="block";
-
-  finalBtn.textContent="A little love, just for you ❤️";
-
-  for(let i=0;i<40;i++){
-
-    setTimeout(()=>{
-
-      const h=document.createElement("span");
-
-      h.className="heart-float";
-      h.textContent=Math.random()>.5?"♥":"♡";
-      h.style.left=Math.random()*100+"%";
-      h.style.fontSize=(16+Math.random()*30)+"px";
-      h.style.animationDuration=(5+Math.random()*5)+"s";
-
-      hearts.appendChild(h);
-
-      setTimeout(()=>h.remove(),10000);
-
-    },i*100);
-
-  }
-
-});
-
-/* PHOTO LIGHTBOX */
-
-function showPhoto(src){
-
-  document.getElementById("lightboxImage").src=src;
-
-  document.getElementById("lightbox").style.display="flex";
-
-}
-
-function closePhoto(){
-
-  document.getElementById("lightbox").style.display="none";
-
-}
-
-document.addEventListener("keydown",e=>{
-
-  if(e.key==="Escape")closePhoto();
-
-});
-
-/* PAUSE OTHER VIDEOS */
-
-const videos=document.querySelectorAll("video");
-
-videos.forEach(v=>{
-
-  v.addEventListener("play",()=>{
-
-    videos.forEach(other=>{
-
-      if(other!==v)other.pause();
-
-    });
-
-  });
-
-});
-
-</script>
-
-</body>
-</html>
+</body> </html>
